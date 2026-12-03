@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skinora by Subina</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf6f0;
+    color: #493b32;
+}
+
+header {
+    background: #e9ddce;
+    padding: 22px;
+    text-align: center;
+}
+
+header h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    letter-spacing: 3px;
+}
+
+header p {
+    margin-top: 8px;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+nav {
+    background: #fffdf9;
+    padding: 17px;
+    text-align: center;
+}
+
+nav a {
+    color: #493b32;
+    text-decoration: none;
+    margin: 15px;
+    font-size: 14px;
+}
+
+.hero {
+    min-height: 430px;
+    background: linear-gradient(120deg,#e8d9c9,#f8f0e7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero h2 {
+    font-family: Georgia, serif;
+    font-size: 52px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 30px;
+    background: #8e7562;
+    color: white;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+section h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+    color: #77685d;
+}
+
+.products {
+    background: #f2eae0;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.product {
+    background: #fffdf9;
+    padding: 20px;
+    border: 1px solid #e6d8c8;
+}
+
+.packaging {
+    height: 210px;
+    background: linear-gradient(135deg,#eee3d7,#d9c7b5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.jar {
+    width: 115px;
+    height: 90px;
+    background: linear-gradient(90deg,#c9b8a6,#f8f0e6,#d7c5b2);
+    border: 1px solid white;
+    border-radius: 10px 10px 18px 18px;
+    box-shadow: 10px 12px 20px #a18c7850;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.jar::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    width: 120px;
+    height: 17px;
+    background: #cbb9a7;
+    border-radius: 4px;
+}
+
+.bottle {
+    width: 85px;
+    height: 155px;
+    background: linear-gradient(90deg,#c9b8a6,#f8f0e6,#d7c5b2);
+    border-radius: 12px;
+    border: 1px solid white;
+    box-shadow: 10px 12px 20px #a18c7850;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.bottle::before {
+    content: "";
+    position: absolute;
+    top: -23px;
+    width: 32px;
+    height: 25px;
+    background: #b9a48f;
+    border-radius: 4px;
+}
+
+.tube {
+    width: 90px;
+    height: 155px;
+    background: linear-gradient(90deg,#c9b8a6,#f8f0e6,#d7c5b2);
+    clip-path: polygon(0 0,100% 0,90% 90%,80% 100%,20% 100%,10% 90%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 10px 12px 20px #a18c7850;
+}
+
+.pack-label {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    text-align: center;
+    color: #665447;
+    line-height: 1.5;
+    z-index: 1;
+}
+
+.pack-label small {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+.product h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.product p {
+    font-size: 13px;
+    color: #77685d;
+    line-height: 1.6;
+}
+
+.price {
+    margin: 12px 0;
+    font-weight: bold;
+}
+
+.add {
+    background: #8e7562;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    cursor: pointer;
+}
+
+.contact {
+    background: #e9ddce;
+}
+
+footer {
+    background: #493b32;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+@media(max-width:700px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h2 {
+        font-size: 38px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SKINORA</h1>
+    <p>BY SUBINA | EVERYDAY SKINCARE</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+    <a href="#products">Shopping</a>
+</nav>
+
+<div class="hero" id="home">
+    <h2>Your Skin, Your Aura.</h2>
+    <p>
+        Discover the beauty of self-care with Skinora by Subina.
+        Thoughtfully presented skincare essentials for your
+        everyday beauty ritual.
+    </p>
+    <a href="#products" class="btn">EXPLORE PRODUCTS</a>
+</div>
+
+<section class="about" id="about">
+    <h2>Welcome to Skinora</h2>
+    <p>
+        Skinora by Subina is a skincare brand inspired by simplicity,
+        elegance and self-love. Our collection brings together
+        everyday skincare essentials in beautiful nude-cream packaging.
+        Because healthy-looking skin begins with caring for yourself.
+    </p>
+</section>
+
+<section class="products" id="products">
+    <h2>Our Collection</h2>
+    <p>Discover your everyday skincare essentials.</p>
+
+    <div class="product-grid">
+
+        <div class="product">
+            <div class="packaging">
+                <div class="jar">
+                    <div class="pack-label">
+                        SKINORA
+                        <small>MOISTURISER</small>
+                    </div>
+                </div>
+            </div>
+            <h3>Daily Moisturiser</h3>
+            <p>Everyday moisture for soft, comfortable-feeling skin.</p>
+            <div class="price">NPR 1,250</div>
+            <button class="add">Add to Bag</button>
+        </div>
+
+        <div class="product">
+            <div class="packaging">
+                <div class="tube">
+                    <div class="pack-label">
+                        SKINORA
+                        <small>SUNSCREEN SPF 50</small>
+                    </div>
+                </div>
+            </div>
+            <h3>Daily Sunscreen</h3>
+            <p>Your essential morning sun-care step.</p>
+            <div class="price">NPR 1,450</div>
+            <button class="add">Add to Bag</button>
+        </div>
+
+        <div class="product">
+            <div class="packaging">
+                <div class="bottle">
+                    <div class="pack-label">
+                        SKINORA
+                        <small>SOFTENING TONER</small>
+                    </div>
+                </div>
+            </div>
+            <h3>Softening Toner</h3>
+            <p>A refreshing step in your daily skincare routine.</p>
+            <div class="price">NPR 950</div>
+            <button class="add">Add to Bag</button>
+        </div>
+
+        <div class="product">
+            <div class="packaging">
+                <div class="bottle">
+                    <div class="pack-label">
+                        SKINORA
+                        <small>GENTLE CLEANSER</small>
+                    </div>
+                </div>
+            </div>
+            <h3>Gentle Cleanser</h3>
+            <p>A fresh start to your everyday skincare ritual.</p>
+            <div class="price">NPR 1,100</div>
+            <button class="add">Add to Bag</button>
+        </div>
+
+        <div class="product">
+            <div class="packaging">
+                <div class="jar">
+                    <div class="pack-label">
+                        SKINORA
+                        <small>EYE CREAM</small>
+                    </div>
+                </div>
+            </div>
+            <h3>Daily Eye Cream</h3>
+            <p>A moisturising touch for the delicate eye area.</p>
+            <div class="price">NPR 1,350</div>
+            <button class="add">Add to Bag</button>
+        </div>
+
+        <div class="product">
+            <div class="packaging">
+                <div class="jar">
+                    <div class="pack-label">
+                        SKINORA
+                        <small>FACE SCRUB</small>
+                    </div>
+                </div>
+            </div>
+            <h3>Gentle Face Scrub</h3>
+            <p>A gentle weekly exfoliation step.</p>
+            <div class="price">NPR 850</div>
+            <button class="add">Add to Bag</button>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Let's Connect</h2>
+    <p>Thank you for visiting Skinora by Subina.</p>
+    <p>Email: hello@skinorabySubina.com</p>
+    <p>Instagram: @skinorabySubina</p>
+</section>
+
+<footer>
+    <h3>SKINORA BY SUBINA</h3>
+    <p>Your Skin, Your Aura, Your Confidence.</p>
+    <p>© 2026 Skinora by Subina. All Rights Reserved.</p>
+</footer>
+
+<script>
+let cartCount = 0;
+
+document.querySelectorAll(".add").forEach(function(button) {
+    button.addEventListener("click", function() {
+        cartCount++;
+        button.textContent = "Added ✓";
+        alert("Added to your bag! Total items: " + cartCount);
+    });
+});
+</script>
+
+</body>
+</html>
