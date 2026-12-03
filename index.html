@@ -4,415 +4,756 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Skinora by Subina</title>
+<title>Skinora by Subina | Discover Your Glow</title>
+<meta name="description" content="Shop skincare from leading beauty brands at Skinora by Subina. Discover cleansers, serums, moisturizers, sunscreens and more.">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root{
+--cream:#faf8f4;
+--white:#fff;
+--rose:#bb8079;
+--pink:#f0ded8;
+--dark:#302c29;
+--green:#718477;
+--muted:#8a817a;
+--line:#e9e2db;
+--gold:#b18b57;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);line-height:1.65}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:500}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+img{width:100%;display:block;object-fit:cover}
+.container{width:92%;max-width:1320px;margin:auto}
+
+/* Announcement */
+.announcement{
+background:var(--green);color:white;text-align:center;
+padding:8px;font-size:10px;letter-spacing:2px;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #faf6f0;
-    color: #493b32;
+/* Navigation */
+header{position:sticky;top:0;z-index:100;background:#faf8f4f5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.navbar{height:83px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Playfair Display';font-size:29px;line-height:1.1;letter-spacing:.5px}
+.logo span{color:var(--rose);font-style:italic}
+.logo small{display:block;font:9px 'DM Sans';letter-spacing:4px;text-align:center;color:var(--muted)}
+.nav-links{display:flex;list-style:none;gap:27px;font-size:12px}
+.nav-links a:hover{color:var(--rose)}
+.nav-right{display:flex;align-items:center;gap:19px}
+.nav-right button{background:none;border:0;font-size:20px;color:var(--dark)}
+.cart-number{background:var(--rose);color:white;border-radius:50%;padding:2px 6px;font-size:10px}
+.menu-btn{display:none}
+
+/* Common */
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--green);font-weight:700}
+.btn{display:inline-block;background:var(--dark);color:white;padding:14px 28px;border:1px solid var(--dark);font-size:10px;letter-spacing:1.5px;transition:.3s}
+.btn:hover{background:var(--rose);border-color:var(--rose)}
+.btn-white{background:white;color:var(--dark);border-color:white}
+.section{padding:85px 0}
+.section-heading{text-align:center;margin-bottom:42px}
+.section-heading h2{font-size:clamp(30px,4vw,43px);margin:10px 0}
+.section-heading p{font-size:13px;color:var(--muted)}
+.text-center{text-align:center}
+
+/* Hero */
+.hero{
+min-height:570px;
+display:grid;grid-template-columns:1fr 1fr;
+background:#eee1d8;
+overflow:hidden;
 }
+.hero-content{display:flex;flex-direction:column;justify-content:center;padding:70px 10% 70px 13%}
+.hero h1{font-size:clamp(43px,5.5vw,73px);line-height:1.12;margin:20px 0}
+.hero h1 em{color:var(--rose)}
+.hero p{font-size:14px;color:#71665e;max-width:430px;margin-bottom:28px}
+.hero-image{position:relative;min-height:570px;overflow:hidden}
+.hero-image img{height:100%;position:absolute;inset:0;object-fit:cover;object-position:center}
+.hero-label{position:absolute;bottom:35px;right:30px;background:#fffdf8eF;padding:16px 22px;font-family:'Playfair Display';font-style:italic}
 
-header {
-    background: #e9ddce;
-    padding: 22px;
-    text-align: center;
+/* Benefits */
+.benefits{background:white;border-bottom:1px solid var(--line)}
+.benefit-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:23px 0;text-align:center}
+.benefit{font-size:11px;border-right:1px solid var(--line);padding:8px}
+.benefit:last-child{border:0}
+.benefit strong{display:block;font-family:'Playfair Display';font-size:17px;font-weight:500}
+.benefit span{color:var(--muted);font-size:10px}
+
+/* Categories */
+.category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:17px}
+.category-card{background:white;text-align:center;transition:.3s;cursor:pointer;padding-bottom:17px}
+.category-card:hover{transform:translateY(-5px);box-shadow:0 12px 25px #302c2910}
+.category-card img{height:145px;object-fit:cover}
+.category-card h3{font-size:18px;margin-top:12px}
+.category-card p{font-size:10px;color:var(--muted)}
+
+/* Brands */
+.brands{background:#f0e9e2}
+.brand-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:13px}
+.brand-card{background:#fff;text-align:center;padding:22px 8px;transition:.3s;cursor:pointer}
+.brand-card:hover{background:var(--pink);transform:translateY(-3px)}
+.brand-card strong{font-family:'Playfair Display';font-size:15px}
+.brand-card small{display:block;font-size:9px;color:var(--muted);margin-top:5px}
+
+/* Product catalogue */
+.shop-layout{display:grid;grid-template-columns:235px 1fr;gap:30px}
+.sidebar{background:white;padding:22px;height:max-content}
+.filter-title{font-family:'Playfair Display';font-size:21px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.filter-group{padding:19px 0;border-bottom:1px solid var(--line)}
+.filter-group h4{font-family:'DM Sans';font-size:12px;font-weight:700;margin-bottom:12px}
+.filter-group label{display:flex;gap:9px;align-items:center;font-size:11px;margin:10px 0;color:#625c57;cursor:pointer}
+.filter-group input{accent-color:var(--rose)}
+.filter-group input[type=range]{width:100%}
+.price-value{font-size:11px;color:var(--rose);font-weight:700;margin-top:8px}
+.clear-filter{background:none;border:0;color:var(--rose);font-size:11px;text-decoration:underline;margin-top:15px}
+
+.shop-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:23px}
+.shop-toolbar input,.shop-toolbar select{background:white;border:1px solid var(--line);padding:12px;font:11px 'DM Sans';outline:none}
+.shop-toolbar input{width:250px}
+.shop-toolbar select{min-width:150px}
+.results{font-size:11px;color:var(--muted)}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.product-card{background:white;position:relative;overflow:hidden;transition:.3s}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 12px 30px #302c2912}
+.product-image{height:265px;position:relative;background:#f0e8e0;overflow:hidden}
+.product-image img{height:100%;transition:.5s}
+.product-card:hover .product-image img{transform:scale(1.07)}
+.product-tag{position:absolute;top:12px;left:12px;background:white;padding:5px 10px;font-size:9px;letter-spacing:1px}
+.wishlist{position:absolute;top:12px;right:12px;background:#fff;border:0;border-radius:50%;width:30px;height:30px;font-size:17px}
+.product-info{padding:17px}
+.product-brand{font-size:9px;letter-spacing:2px;color:var(--green);font-weight:700}
+.product-info h3{font-size:19px;margin:5px 0}
+.product-description{font-size:10px;color:var(--muted);min-height:37px}
+.rating{font-size:11px;color:var(--gold);margin:8px 0}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.product-price{font-size:16px;font-weight:700}
+.product-price small{font-size:9px;color:var(--muted);font-weight:400}
+.add-cart{border:0;background:var(--dark);color:white;padding:10px 12px;font-size:9px;letter-spacing:1px}
+.add-cart:hover{background:var(--rose)}
+.view-details{background:none;border:0;color:var(--rose);font-size:10px;text-decoration:underline;margin-top:9px}
+.no-products{grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)}
+
+/* Editorial banner */
+.editorial{display:grid;grid-template-columns:1fr 1fr;background:#e9dfd5;min-height:390px}
+.editorial img{height:100%;min-height:390px;object-fit:cover}
+.editorial-content{padding:60px;display:flex;flex-direction:column;justify-content:center}
+.editorial-content h2{font-size:39px;margin:16px 0}
+.editorial-content p{font-size:12px;color:#71665e;margin-bottom:24px;max-width:430px}
+
+/* Skin guide */
+.skin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.skin-card{padding:25px;background:white;text-align:center;border-bottom:3px solid var(--pink)}
+.skin-card h3{font-size:21px;margin-bottom:8px}
+.skin-card p{font-size:11px;color:var(--muted)}
+
+/* About */
+.about{background:#f0e9e2}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}
+.about-grid img{height:420px;object-fit:cover}
+.about-copy h2{font-size:43px;margin:15px 0}
+.about-copy p{font-size:13px;color:var(--muted);margin-bottom:15px}
+
+/* Reviews */
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{background:white;padding:27px}
+.review .stars{color:var(--gold);letter-spacing:3px}
+.review p{font-family:'Playfair Display';font-size:18px;margin:15px 0}
+.review small{font-size:10px;color:var(--muted)}
+
+/* Newsletter */
+.newsletter{background:#e9d7d0;text-align:center;padding:65px 20px}
+.newsletter h2{font-size:37px;margin:10px 0}
+.newsletter p{font-size:12px;color:#71665e;margin-bottom:20px}
+.newsletter form{display:flex;justify-content:center;max-width:430px;margin:auto}
+.newsletter input{flex:1;min-width:0;padding:14px;border:1px solid white;outline:none}
+.newsletter button{border:0;background:var(--dark);color:white;padding:0 19px;font-size:10px;letter-spacing:1px}
+
+/* Footer */
+footer{background:#302c29;color:#eee;padding:55px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px}
+.footer-brand{font-family:'Playfair Display';font-size:28px}
+.footer-brand span{color:#d4a39a;font-style:italic}
+footer p,footer a{font-size:11px;color:#c3bbb4}
+footer h4{font-family:'DM Sans';font-size:12px;margin-bottom:15px;color:white}
+footer ul{list-style:none}
+footer li{margin:8px 0}
+footer a:hover{color:#e6b5aa}
+.copyright{border-top:1px solid #554d47;margin-top:35px;padding-top:18px;text-align:center;font-size:10px;color:#b6aaa0}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:#0009;z-index:300;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:white;max-width:750px;width:100%;max-height:90vh;overflow-y:auto;position:relative;padding:28px}
+.modal-close{position:absolute;right:18px;top:12px;background:none;border:0;font-size:25px}
+.modal-content{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.modal-content img{height:330px;object-fit:cover}
+.modal-content h2{font-size:27px;margin:10px 0}
+.modal-content p{font-size:12px;color:var(--muted);margin:9px 0}
+.modal-content h4{font-family:'DM Sans';font-size:12px;margin-top:13px}
+.cart-panel{position:fixed;right:-420px;top:0;width:min(400px,100%);height:100vh;background:white;z-index:400;padding:25px;transition:.35s;overflow:auto}
+.cart-panel.open{right:0}
+.cart-heading{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
+.cart-heading button{background:none;border:0;font-size:25px}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:16px 0;border-bottom:1px solid var(--line);font-size:12px}
+.cart-total{display:flex;justify-content:space-between;font-weight:700;margin:25px 0}
+.cart-empty{text-align:center;color:var(--muted);padding:35px 0;font-size:13px}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:350}
+.overlay.show{display:block}
+
+/* Responsive */
+@media(max-width:900px){
+.nav-links{gap:12px;font-size:10px}
+.category-grid{grid-template-columns:repeat(3,1fr)}
+.brand-grid{grid-template-columns:repeat(4,1fr)}
+.product-grid{grid-template-columns:repeat(2,1fr)}
+.shop-layout{grid-template-columns:190px 1fr}
 }
-
-header h1 {
-    font-family: Georgia, serif;
-    font-size: 38px;
-    letter-spacing: 3px;
-}
-
-header p {
-    margin-top: 8px;
-    letter-spacing: 3px;
-    font-size: 12px;
-}
-
-nav {
-    background: #fffdf9;
-    padding: 17px;
-    text-align: center;
-}
-
-nav a {
-    color: #493b32;
-    text-decoration: none;
-    margin: 15px;
-    font-size: 14px;
-}
-
-.hero {
-    min-height: 430px;
-    background: linear-gradient(120deg,#e8d9c9,#f8f0e7);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 50px 20px;
-}
-
-.hero h2 {
-    font-family: Georgia, serif;
-    font-size: 52px;
-    margin-bottom: 20px;
-}
-
-.hero p {
-    font-size: 16px;
-    line-height: 1.8;
-    max-width: 550px;
-}
-
-.btn {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 14px 30px;
-    background: #8e7562;
-    color: white;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-}
-
-section {
-    padding: 65px 8%;
-    text-align: center;
-}
-
-section h2 {
-    font-family: Georgia, serif;
-    font-size: 36px;
-    margin-bottom: 20px;
-}
-
-.about p {
-    max-width: 700px;
-    margin: auto;
-    line-height: 1.8;
-    color: #77685d;
-}
-
-.products {
-    background: #f2eae0;
-}
-
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    margin-top: 35px;
-}
-
-.product {
-    background: #fffdf9;
-    padding: 20px;
-    border: 1px solid #e6d8c8;
-}
-
-.packaging {
-    height: 210px;
-    background: linear-gradient(135deg,#eee3d7,#d9c7b5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.jar {
-    width: 115px;
-    height: 90px;
-    background: linear-gradient(90deg,#c9b8a6,#f8f0e6,#d7c5b2);
-    border: 1px solid white;
-    border-radius: 10px 10px 18px 18px;
-    box-shadow: 10px 12px 20px #a18c7850;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.jar::before {
-    content: "";
-    position: absolute;
-    top: -14px;
-    width: 120px;
-    height: 17px;
-    background: #cbb9a7;
-    border-radius: 4px;
-}
-
-.bottle {
-    width: 85px;
-    height: 155px;
-    background: linear-gradient(90deg,#c9b8a6,#f8f0e6,#d7c5b2);
-    border-radius: 12px;
-    border: 1px solid white;
-    box-shadow: 10px 12px 20px #a18c7850;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-}
-
-.bottle::before {
-    content: "";
-    position: absolute;
-    top: -23px;
-    width: 32px;
-    height: 25px;
-    background: #b9a48f;
-    border-radius: 4px;
-}
-
-.tube {
-    width: 90px;
-    height: 155px;
-    background: linear-gradient(90deg,#c9b8a6,#f8f0e6,#d7c5b2);
-    clip-path: polygon(0 0,100% 0,90% 90%,80% 100%,20% 100%,10% 90%);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 10px 12px 20px #a18c7850;
-}
-
-.pack-label {
-    font-family: Georgia, serif;
-    font-size: 11px;
-    text-align: center;
-    color: #665447;
-    line-height: 1.5;
-    z-index: 1;
-}
-
-.pack-label small {
-    display: block;
-    font-family: Arial, sans-serif;
-    font-size: 7px;
-    letter-spacing: 1px;
-}
-
-.product h3 {
-    font-family: Georgia, serif;
-    font-size: 21px;
-    margin: 12px 0;
-}
-
-.product p {
-    font-size: 13px;
-    color: #77685d;
-    line-height: 1.6;
-}
-
-.price {
-    margin: 12px 0;
-    font-weight: bold;
-}
-
-.add {
-    background: #8e7562;
-    color: white;
-    border: none;
-    padding: 11px 20px;
-    cursor: pointer;
-}
-
-.contact {
-    background: #e9ddce;
-}
-
-footer {
-    background: #493b32;
-    color: white;
-    padding: 25px;
-    text-align: center;
-    line-height: 1.8;
-}
-
-@media(max-width:700px) {
-    .product-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero h2 {
-        font-size: 38px;
-    }
-
-    nav a {
-        display: inline-block;
-        margin: 7px;
-    }
+@media(max-width:650px){
+.navbar{height:70px}
+.menu-btn{display:block}
+.nav-links{display:none;position:absolute;top:70px;left:0;width:100%;background:var(--cream);padding:20px;flex-direction:column;gap:18px}
+.nav-links.open{display:flex}
+.hero{grid-template-columns:1fr}
+.hero-content{padding:65px 8%}
+.hero-image{min-height:350px}
+.hero-circle{width:260px;height:260px}
+.hero-image img{position:relative;height:350px}
+.benefit-grid{grid-template-columns:repeat(2,1fr)}
+.benefit{border:0}
+.category-grid{grid-template-columns:repeat(2,1fr)}
+.brand-grid{grid-template-columns:repeat(2,1fr)}
+.shop-layout{grid-template-columns:1fr}
+.product-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.product-image{height:190px}
+.product-info{padding:11px}
+.product-info h3{font-size:16px}
+.product-description{font-size:9px}
+.add-cart{padding:8px;font-size:8px}
+.editorial,.about-grid{grid-template-columns:1fr}
+.editorial img{min-height:260px}
+.editorial-content{padding:35px 25px}
+.about-grid{gap:25px}
+.about-grid img{height:280px}
+.skin-grid{grid-template-columns:repeat(2,1fr)}
+.review-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr}
+.modal-content{grid-template-columns:1fr}
+.modal-content img{height:220px}
+.shop-toolbar input{width:100%}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <h1>SKINORA</h1>
-    <p>BY SUBINA | EVERYDAY SKINCARE</p>
-</header>
-
-<nav>
-    <a href="#home">Home</a>
-    <a href="#about">About Us</a>
-    <a href="#products">Products</a>
-    <a href="#contact">Contact</a>
-    <a href="#products">Shopping</a>
-</nav>
-
-<div class="hero" id="home">
-    <h2>Your Skin, Your Aura.</h2>
-    <p>
-        Discover the beauty of self-care with Skinora by Subina.
-        Thoughtfully presented skincare essentials for your
-        everyday beauty ritual.
-    </p>
-    <a href="#products" class="btn">EXPLORE PRODUCTS</a>
+<div class="announcement">
+A LITTLE SELF-CARE, A LOT OF GLOW ✦ DISCOVER YOUR SKINCARE ESSENTIALS
 </div>
 
-<section class="about" id="about">
-    <h2>Welcome to Skinora</h2>
-    <p>
-        Skinora by Subina is a skincare brand inspired by simplicity,
-        elegance and self-love. Our collection brings together
-        everyday skincare essentials in beautiful nude-cream packaging.
-        Because healthy-looking skin begins with caring for yourself.
-    </p>
+<header>
+<div class="container navbar">
+<a href="#" class="logo">Skinora <span>by Subina</span><small>YOUR SKINCARE DESTINATION</small></a>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="#">Home</a></li>
+<li><a href="#shop">Shop</a></li>
+<li><a href="#categories">Categories</a></li>
+<li><a href="#brands">Brands</a></li>
+<li><a href="#about">Our Story</a></li>
+</ul>
+
+<div class="nav-right">
+<button onclick="openCart()" aria-label="Shopping cart">♡ <span class="cart-number" id="cartCount">0</span></button>
+<button class="menu-btn" onclick="$('.nav-links').toggleClass('open')">☰</button>
+</div>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<div class="eyebrow">BEAUTY BEGINS WITH SKINCARE</div>
+<h1>Love the skin <em>you're in.</em></h1>
+<p>Discover thoughtfully selected skincare essentials, trusted beauty brands and everyday rituals that help your skin feel healthy, hydrated and naturally radiant.</p>
+<div>
+<a href="#shop" class="btn">EXPLORE COLLECTION</a>
+<a href="#about" class="btn btn-white">OUR STORY</a>
+</div>
+</div>
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1100&q=85" alt="Luxury skincare product collection">
+<div class="hero-label">A beautiful ritual starts here.</div>
+</div>
 </section>
 
-<section class="products" id="products">
-    <h2>Our Collection</h2>
-    <p>Discover your everyday skincare essentials.</p>
+<!-- BENEFITS -->
+<div class="benefits">
+<div class="container benefit-grid">
+<div class="benefit"><strong>Curated Beauty</strong><span>Discover selected skincare</span></div>
+<div class="benefit"><strong>Trusted Brands</strong><span>Explore popular beauty names</span></div>
+<div class="benefit"><strong>Skin First</strong><span>Find products for your skin type</span></div>
+<div class="benefit"><strong>Beauty Essentials</strong><span>Everything in one destination</span></div>
+</div>
+</div>
 
-    <div class="product-grid">
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">FIND YOUR SKINCARE</div>
+<h2>Shop by Category</h2>
+<p>Explore your everyday skincare essentials.</p>
+</div>
 
-        <div class="product">
-            <div class="packaging">
-                <div class="jar">
-                    <div class="pack-label">
-                        SKINORA
-                        <small>MOISTURISER</small>
-                    </div>
-                </div>
-            </div>
-            <h3>Daily Moisturiser</h3>
-            <p>Everyday moisture for soft, comfortable-feeling skin.</p>
-            <div class="price">NPR 1,250</div>
-            <button class="add">Add to Bag</button>
-        </div>
-
-        <div class="product">
-            <div class="packaging">
-                <div class="tube">
-                    <div class="pack-label">
-                        SKINORA
-                        <small>SUNSCREEN SPF 50</small>
-                    </div>
-                </div>
-            </div>
-            <h3>Daily Sunscreen</h3>
-            <p>Your essential morning sun-care step.</p>
-            <div class="price">NPR 1,450</div>
-            <button class="add">Add to Bag</button>
-        </div>
-
-        <div class="product">
-            <div class="packaging">
-                <div class="bottle">
-                    <div class="pack-label">
-                        SKINORA
-                        <small>SOFTENING TONER</small>
-                    </div>
-                </div>
-            </div>
-            <h3>Softening Toner</h3>
-            <p>A refreshing step in your daily skincare routine.</p>
-            <div class="price">NPR 950</div>
-            <button class="add">Add to Bag</button>
-        </div>
-
-        <div class="product">
-            <div class="packaging">
-                <div class="bottle">
-                    <div class="pack-label">
-                        SKINORA
-                        <small>GENTLE CLEANSER</small>
-                    </div>
-                </div>
-            </div>
-            <h3>Gentle Cleanser</h3>
-            <p>A fresh start to your everyday skincare ritual.</p>
-            <div class="price">NPR 1,100</div>
-            <button class="add">Add to Bag</button>
-        </div>
-
-        <div class="product">
-            <div class="packaging">
-                <div class="jar">
-                    <div class="pack-label">
-                        SKINORA
-                        <small>EYE CREAM</small>
-                    </div>
-                </div>
-            </div>
-            <h3>Daily Eye Cream</h3>
-            <p>A moisturising touch for the delicate eye area.</p>
-            <div class="price">NPR 1,350</div>
-            <button class="add">Add to Bag</button>
-        </div>
-
-        <div class="product">
-            <div class="packaging">
-                <div class="jar">
-                    <div class="pack-label">
-                        SKINORA
-                        <small>FACE SCRUB</small>
-                    </div>
-                </div>
-            </div>
-            <h3>Gentle Face Scrub</h3>
-            <p>A gentle weekly exfoliation step.</p>
-            <div class="price">NPR 850</div>
-            <button class="add">Add to Bag</button>
-        </div>
-
-    </div>
+<div class="category-grid">
+<div class="category-card" onclick="selectCategory('Cleanser')">
+<img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=500&q=80" alt="Face cleanser">
+<h3>Cleansers</h3><p>Cleanse & refresh</p>
+</div>
+<div class="category-card" onclick="selectCategory('Toner')">
+<img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80" alt="Toner">
+<h3>Toners</h3><p>Balance & hydrate</p>
+</div>
+<div class="category-card" onclick="selectCategory('Moisturizer')">
+<img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80" alt="Moisturizer">
+<h3>Moisturizers</h3><p>Deep hydration</p>
+</div>
+<div class="category-card" onclick="selectCategory('Sunscreen')">
+<img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80" alt="Sunscreen">
+<h3>Sunscreens</h3><p>Daily UV protection</p>
+</div>
+<div class="category-card" onclick="selectCategory('Serum')">
+<img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=500&q=80" alt="Serum">
+<h3>Serums</h3><p>Targeted skincare</p>
+</div>
+<div class="category-card" onclick="selectCategory('Eye Cream')">
+<img src="https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?auto=format&fit=crop&w=500&q=80" alt="Eye care">
+<h3>Eye Care</h3><p>Gentle eye care</p>
+</div>
+<div class="category-card" onclick="selectCategory('Face Scrub')">
+<img src="https://images.unsplash.com/photo-1600428853876-fb5a850b444f?auto=format&fit=crop&w=500&q=80" alt="Face exfoliator">
+<h3>Face Scrubs</h3><p>Exfoliate gently</p>
+</div>
+<div class="category-card" onclick="selectCategory('Face Mask')">
+<img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&q=80" alt="Face mask">
+<h3>Face Masks</h3><p>Weekly skin rituals</p>
+</div>
+<div class="category-card" onclick="selectCategory('Lip Care')">
+<img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=500&q=80" alt="Lip care">
+<h3>Lip Care</h3><p>Soft & nourished lips</p>
+</div>
+<div class="category-card" onclick="selectCategory('Exfoliator')">
+<img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80" alt="Exfoliator">
+<h3>Exfoliators</h3><p>Renew your routine</p>
+</div>
+</div>
+</div>
 </section>
 
-<section id="contact" class="contact">
-    <h2>Let's Connect</h2>
-    <p>Thank you for visiting Skinora by Subina.</p>
-    <p>Email: hello@skinorabySubina.com</p>
-    <p>Instagram: @skinorabySubina</p>
+<!-- BRANDS -->
+<section class="section brands" id="brands">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">BEAUTY YOU KNOW & LOVE</div>
+<h2>Explore Popular Brands</h2>
+<p>Discover well-known names from the skincare world.</p>
+</div>
+<div class="brand-grid">
+<div class="brand-card" onclick="selectBrand('CeraVe')"><strong>CeraVe</strong><small>Dermatological skincare</small></div>
+<div class="brand-card" onclick="selectBrand('COSRX')"><strong>COSRX</strong><small>Korean skincare</small></div>
+<div class="brand-card" onclick="selectBrand('The Ordinary')"><strong>The Ordinary</strong><small>Clinical formulations</small></div>
+<div class="brand-card" onclick="selectBrand('Cetaphil')"><strong>Cetaphil</strong><small>Gentle skincare</small></div>
+<div class="brand-card" onclick="selectBrand('Neutrogena')"><strong>Neutrogena</strong><small>Beauty & skincare</small></div>
+<div class="brand-card" onclick="selectBrand('Beauty of Joseon')"><strong>Beauty of Joseon</strong><small>Korean beauty</small></div>
+<div class="brand-card" onclick="selectBrand('Skinora')"><strong>Skinora</strong><small>Our curated collection</small></div>
+</div>
+</div>
 </section>
 
+<!-- SHOP -->
+<section class="section" id="shop">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">THE SKINORA COLLECTION</div>
+<h2>Discover Your Essentials</h2>
+<p>Explore skincare products from everyday essentials to targeted treatments.</p>
+</div>
+
+<div class="shop-layout">
+<aside class="sidebar">
+<div class="filter-title">Filter Products</div>
+
+<div class="filter-group">
+<h4>Categories</h4>
+<div id="categoryFilters"></div>
+</div>
+
+<div class="filter-group">
+<h4>Brands</h4>
+<div id="brandFilters"></div>
+</div>
+
+<div class="filter-group">
+<h4>Price Range</h4>
+<label><input type="radio" name="price" value="all" checked> All prices</label>
+<label><input type="radio" name="price" value="500"> NPR 100–500</label>
+<label><input type="radio" name="price" value="1000"> NPR 500–1,000</label>
+<label><input type="radio" name="price" value="2000"> NPR 1,000–2,000</label>
+<label><input type="radio" name="price" value="5000"> NPR 2,000–5,000</label>
+<label><input type="radio" name="price" value="5001"> NPR 5,000+</label>
+</div>
+
+<div class="filter-group">
+<h4>Maximum Price</h4>
+<input type="range" id="priceSlider" min="100" max="10000" value="10000" step="100">
+<div class="price-value">Up to NPR <span id="priceValue">10,000</span></div>
+</div>
+<button class="clear-filter" onclick="clearFilters()">Clear all filters</button>
+</aside>
+
+<div>
+<div class="shop-toolbar">
+<div class="results" id="resultsCount">Showing products</div>
+<input type="search" id="search" placeholder="Search products or brands...">
+<select id="sort">
+<option value="default">Sort: Featured</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+<option value="name">Name: A to Z</option>
+</select>
+</div>
+<div class="product-grid" id="productGrid"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- EDITORIAL -->
+<section class="section">
+<div class="container editorial">
+<img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=900&q=85" alt="Serum and skincare products">
+<div class="editorial-content">
+<div class="eyebrow">YOUR SKINCARE JOURNEY</div>
+<h2>It's not about perfection. It's about caring for your skin.</h2>
+<p>Build a routine that works with your skin. Discover gentle cleansers, hydrating formulas, nourishing moisturizers and daily sunscreen essentials.</p>
+<a href="#shop" class="btn" style="width:max-content">SHOP SKINCARE</a>
+</div>
+</div>
+</section>
+
+<!-- SKIN TYPES -->
+<section class="section">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">UNDERSTAND YOUR SKIN</div>
+<h2>Shop for Your Skin Type</h2>
+<p>Different skin types have different skincare needs.</p>
+</div>
+<div class="skin-grid">
+<div class="skin-card"><h3>Dry Skin</h3><p>Look for ceramides, glycerin, hyaluronic acid and nourishing moisturizers.</p></div>
+<div class="skin-card"><h3>Oily Skin</h3><p>Explore lightweight moisturizers, gentle cleansers and suitable niacinamide formulas.</p></div>
+<div class="skin-card"><h3>Combination</h3><p>Balance hydration with lightweight formulas and gentle cleansing.</p></div>
+<div class="skin-card"><h3>Sensitive Skin</h3><p>Choose gentle fragrance-free products and introduce new ingredients carefully.</p></div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+<div class="container about-grid">
+<img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85" alt="Skinora skincare inspiration">
+<div class="about-copy">
+<div class="eyebrow">A LITTLE ABOUT US</div>
+<h2>Welcome to Skinora by Subina.</h2>
+<p>Skinora is a skincare destination created around the idea that beautiful skin begins with thoughtful care.</p>
+<p>Our vision is to bring skincare essentials, popular beauty brands and carefully selected products together in one beautiful shopping experience.</p>
+<p>From your first cleanser to your everyday sunscreen, discover products that help you build a skincare routine with confidence.</p>
+<a href="#shop" class="btn">DISCOVER SKINORA</a>
+</div>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">LOVE YOUR SKIN JOURNEY</div>
+<h2>Our Beauty Philosophy</h2>
+<p>Good skincare is a journey, not a competition.</p>
+</div>
+<div class="review-grid">
+<div class="review"><div class="stars">★★★★★</div><p>"Consistency is the real secret behind a healthy-looking skin routine."</p><small>SKINORA BEAUTY NOTE</small></div>
+<div class="review"><div class="stars">★★★★★</div><p>"Choose products for your skin, not simply because they are trending."</p><small>SKINORA BEAUTY NOTE</small></div>
+<div class="review"><div class="stars">★★★★★</div><p>"Your everyday sunscreen is one of the most important skincare steps."</p><small>SKINORA BEAUTY NOTE</small></div>
+</div>
+</div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+<div class="eyebrow">A NOTE FROM SKINORA</div>
+<h2>Let's Stay in Touch.</h2>
+<p>Subscribe for skincare inspiration, new arrivals and beauty updates.</p>
+<form id="newsletterForm">
+<input type="email" required placeholder="Enter your email address">
+<button type="submit">SUBSCRIBE</button>
+</form>
+<p id="newsletterMessage"></p>
+</section>
+
+<!-- FOOTER -->
 <footer>
-    <h3>SKINORA BY SUBINA</h3>
-    <p>Your Skin, Your Aura, Your Confidence.</p>
-    <p>© 2026 Skinora by Subina. All Rights Reserved.</p>
+<div class="container">
+<div class="footer-grid">
+<div>
+<div class="footer-brand">Skinora <span>by Subina</span></div>
+<p style="margin-top:15px">A beautiful destination for skincare, beauty essentials and everyday self-care.</p>
+</div>
+<div><h4>SHOP</h4><ul><li><a href="#shop">All Products</a></li><li><a href="#categories">Categories</a></li><li><a href="#brands">Brands</a></li></ul></div>
+<div><h4>EXPLORE</h4><ul><li><a href="#about">About Skinora</a></li><li><a href="#categories">Skin Types</a></li><li><a href="#shop">New Arrivals</a></li></ul></div>
+<div><h4>CONNECT</h4><ul><li><a href="mailto:hello@skinorabySubina.com">Email Us</a></li><li><a href="#about">Our Story</a></li><li><a href="#shop">Shop Now</a></li></ul></div>
+</div>
+<div class="copyright">© 2026 Skinora by Subina. All rights reserved. | Beauty begins with care.</div>
+</div>
 </footer>
 
+<!-- PRODUCT DETAILS MODAL -->
+<div class="modal" id="productModal">
+<div class="modal-box">
+<button class="modal-close" onclick="closeModal()">×</button>
+<div class="modal-content" id="modalContent"></div>
+</div>
+</div>
+
+<!-- CART -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+<div class="cart-heading"><h2>Your Shopping Bag</h2><button onclick="closeCart()">×</button></div>
+<div id="cartItems"><div class="cart-empty">Your shopping bag is empty.</div></div>
+<div class="cart-total"><span>Total</span><span id="cartTotal">NPR 0</span></div>
+<button class="btn" style="width:100%" onclick="checkout()">CONTINUE TO CHECKOUT</button>
+<p style="font-size:10px;color:#888;margin-top:12px">Demo shopping cart. Online payment and order processing are not connected.</p>
+</div>
+
 <script>
-let cartCount = 0;
+// PRODUCT DATABASE
+const products=[
+{id:1,name:"Hydrating Facial Cleanser",brand:"CeraVe",category:"Cleanser",price:1450,size:"236 ml",skin:"Normal, Dry, Sensitive",tag:"BESTSELLER",rating:"4.8",image:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=85",description:"A gentle, non-foaming cleanser designed to remove dirt and impurities while maintaining the skin's protective barrier.",ingredients:"Ceramides, Hyaluronic Acid",benefits:"Cleanses without stripping moisture; supports the skin barrier.",usage:"Wet your face, massage gently and rinse with lukewarm water. Use morning and evening."},
 
-document.querySelectorAll(".add").forEach(function(button) {
-    button.addEventListener("click", function() {
-        cartCount++;
-        button.textContent = "Added ✓";
-        alert("Added to your bag! Total items: " + cartCount);
-    });
+{id:2,name:"Advanced Snail 96 Mucin Essence",brand:"COSRX",category:"Toner",price:1850,size:"100 ml",skin:"All Skin Types",tag:"POPULAR",rating:"4.9",image:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=85",description:"A lightweight hydrating essence that helps improve the appearance of dry, dull and dehydrated skin.",ingredients:"Snail Secretion Filtrate, Humectants",benefits:"Hydration, smoother-looking skin and a dewy finish.",usage:"Apply a small amount after cleansing and gently pat into skin."},
+
+{id:3,name:"Natural Moisturizing Factors + HA",brand:"The Ordinary",category:"Moisturizer",price:1250,size:"100 ml",skin:"All Skin Types",tag:"EVERYDAY",rating:"4.7",image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85",description:"A nourishing daily moisturizer formulated to support the skin's natural moisture barrier.",ingredients:"Amino Acids, Hyaluronic Acid, Skin-identical Factors",benefits:"Helps reduce dryness and maintain hydration.",usage:"Apply after serums in the morning and evening."},
+
+{id:4,name:"Relief Sun SPF50+ PA++++",brand:"Beauty of Joseon",category:"Sunscreen",price:1650,size:"50 ml",skin:"Normal, Dry, Combination",tag:"FAVOURITE",rating:"4.9",image:"https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=700&q=85",description:"A daily sunscreen with a lightweight texture, designed to help protect skin from UVA and UVB exposure.",ingredients:"Rice Extract, Probiotic-derived Ingredients, UV Filters",benefits:"Broad-spectrum sun protection and a comfortable finish.",usage:"Apply generously as the final morning skincare step. Reapply approximately every two hours when outdoors."},
+
+{id:5,name:"Niacinamide 10% + Zinc 1%",brand:"The Ordinary",category:"Serum",price:1100,size:"30 ml",skin:"Oily, Combination",tag:"BESTSELLER",rating:"4.7",image:"https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=85",description:"A concentrated water-based serum formulated to improve the appearance of uneven skin tone and excess oil.",ingredients:"Niacinamide, Zinc PCA",benefits:"Helps improve the appearance of pores, uneven tone and oiliness.",usage:"Apply a few drops after cleansing. Patch test before first use."},
+
+{id:6,name:"Hydrating Eye Cream",brand:"CeraVe",category:"Eye Cream",price:1550,size:"14 ml",skin:"All Skin Types",tag:"GENTLE CARE",rating:"4.6",image:"https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?auto=format&fit=crop&w=700&q=85",description:"A gentle eye-area moisturizer designed to hydrate the delicate skin around the eyes.",ingredients:"Ceramides, Hyaluronic Acid, Niacinamide",benefits:"Helps improve the appearance of dryness and tired-looking under-eyes.",usage:"Apply a small amount around the orbital bone. Avoid direct contact with eyes."},
+
+{id:7,name:"Gentle Exfoliating Scrub",brand:"Neutrogena",category:"Face Scrub",price:650,size:"100 g",skin:"Normal, Combination",tag:"DAILY CARE",rating:"4.5",image:"https://images.unsplash.com/photo-1600428853876-fb5a850b444f?auto=format&fit=crop&w=700&q=85",description:"A facial exfoliating product designed to remove surface impurities and improve skin smoothness.",ingredients:"Exfoliating Particles, Cleansing Agents",benefits:"Helps remove dead surface skin cells and leaves skin feeling refreshed.",usage:"Use gently once or twice weekly, depending on tolerance. Avoid irritated skin."},
+
+{id:8,name:"Hydrating Facial Mask",brand:"Cetaphil",category:"Face Mask",price:850,size:"75 ml",skin:"Dry, Sensitive",tag:"HYDRATION",rating:"4.6",image:"https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=85",description:"A hydrating mask designed to provide additional moisture and comfort to dry-feeling skin.",ingredients:"Glycerin, Moisturizing Agents",benefits:"Provides additional hydration and softens the skin's appearance.",usage:"Apply according to the product packaging instructions. Avoid the eye area."},
+
+{id:9,name:"Daily Facial Moisturizing Lotion",brand:"Cetaphil",category:"Moisturizer",price:1250,size:"118 ml",skin:"Sensitive, Normal",tag:"GENTLE",rating:"4.7",image:"https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=700&q=85",description:"A lightweight moisturizing lotion designed for everyday skin hydration.",ingredients:"Glycerin, Emollients, Moisturizing Agents",benefits:"Helps maintain soft and comfortable skin.",usage:"Apply evenly to clean skin as needed."},
+
+{id:10,name:"Hydrating Toner",brand:"COSRX",category:"Toner",price:1350,size:"150 ml",skin:"Dry, Normal",tag:"HYDRATION",rating:"4.6",image:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=85",description:"A refreshing toner that helps replenish moisture after cleansing.",ingredients:"Humectants, Botanical Extracts",benefits:"Helps improve skin hydration and prepares skin for subsequent products.",usage:"Apply with clean hands or a cotton pad after cleansing."},
+
+{id:11,name:"Daily UV Protection SPF 50+",brand:"Neutrogena",category:"Sunscreen",price:1150,size:"50 ml",skin:"Normal, Oily",tag:"SUN CARE",rating:"4.5",image:"https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=700&q=85",description:"A sunscreen designed for everyday protection against harmful UV exposure.",ingredients:"Broad-spectrum UV filters",benefits:"Helps protect against UVA and UVB exposure.",usage:"Apply generously before sun exposure and reapply regularly."},
+
+{id:12,name:"Vitamin C Brightening Serum",brand:"The Ordinary",category:"Serum",price:1750,size:"30 ml",skin:"Normal, Combination",tag:"GLOW",rating:"4.6",image:"https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=85",description:"A vitamin C-based skincare treatment intended to improve the appearance of dull and uneven-looking skin.",ingredients:"Vitamin C Derivative",benefits:"Supports a brighter and more even-looking complexion.",usage:"Follow the manufacturer's directions and introduce gradually. Use sunscreen during the day."},
+
+{id:13,name:"Lip Sleeping Mask",brand:"COSRX",category:"Lip Care",price:750,size:"20 g",skin:"All Skin Types",tag:"NIGHT CARE",rating:"4.8",image:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=85",description:"An overnight lip treatment designed to soften and moisturize dry-feeling lips.",ingredients:"Emollients, Moisturizing Agents",benefits:"Helps keep lips soft and comfortable.",usage:"Apply a suitable layer to lips before bedtime."},
+
+{id:14,name:"Gentle Exfoliating Treatment",brand:"The Ordinary",category:"Exfoliator",price:1950,size:"30 ml",skin:"Experienced Users",tag:"TREATMENT",rating:"4.6",image:"https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=85",description:"A chemical exfoliation treatment intended for users familiar with active skincare ingredients.",ingredients:"Alpha Hydroxy Acids, Beta Hydroxy Acid",benefits:"Helps improve the appearance of skin texture.",usage:"Follow the exact manufacturer's directions. Avoid sensitive or compromised skin. Always use sunscreen."},
+
+{id:15,name:"Barrier Repair Moisturizer",brand:"Skinora",category:"Moisturizer",price:950,size:"50 g",skin:"Dry, Sensitive",tag:"SKINORA EDIT",rating:"4.8",image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85",description:"A featured moisturizer in the Skinora collection, designed around the idea of everyday barrier-friendly hydration.",ingredients:"Ceramide-inspired formulation, Glycerin",benefits:"Designed to support moisture and skin comfort.",usage:"Apply to clean skin. Check the actual product label for its final ingredient list."}
+];
+
+// STATE
+let cart=[];
+let activeCategory="All";
+let activeBrand="All";
+let maxPrice=10000;
+let priceBand="all";
+
+// BUILD FILTERS
+const categories=["Cleanser","Toner","Moisturizer","Sunscreen","Serum","Eye Cream","Face Scrub","Face Mask","Lip Care","Exfoliator"];
+const brands=["CeraVe","COSRX","The Ordinary","Cetaphil","Neutrogena","Beauty of Joseon","Skinora"];
+
+$("#categoryFilters").html(categories.map(c=>`<label><input type="radio" name="category" value="${c}"> ${c}</label>`).join(""));
+$("#brandFilters").html(brands.map(b=>`<label><input type="radio" name="brand" value="${b}"> ${b}</label>`).join(""));
+
+function renderProducts(){
+let list=products.filter(p=>{
+let q=$("#search").val().toLowerCase();
+let matchesSearch=(p.name+" "+p.brand+" "+p.category+" "+p.description).toLowerCase().includes(q);
+let matchesCategory=activeCategory==="All"||p.category===activeCategory;
+let matchesBrand=activeBrand==="All"||p.brand===activeBrand;
+let matchesMax=p.price<=maxPrice;
+let matchesBand=true;
+
+if(priceBand==="500")matchesBand=p.price<=500;
+if(priceBand==="1000")matchesBand=p.price>500&&p.price<=1000;
+if(priceBand==="2000")matchesBand=p.price>1000&&p.price<=2000;
+if(priceBand==="5000")matchesBand=p.price>2000&&p.price<=5000;
+if(priceBand==="5001")matchesBand=p.price>5000;
+
+return matchesSearch&&matchesCategory&&matchesBrand&&matchesMax&&matchesBand;
 });
-</script>
 
+let sort=$("#sort").val();
+if(sort==="low")list.sort((a,b)=>a.price-b.price);
+if(sort==="high")list.sort((a,b)=>b.price-a.price);
+if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+
+$("#resultsCount").text("Showing "+list.length+" products");
+
+if(!list.length){
+$("#productGrid").html('<div class="no-products">No products found. Try changing your filters.</div>');
+return;
+}
+
+$("#productGrid").html(list.map(p=>`
+<article class="product-card">
+<div class="product-image">
+<img src="${p.image}" alt="${p.name}" loading="lazy">
+<span class="product-tag">${p.tag}</span>
+<button class="wishlist" onclick="toggleWish(this)" aria-label="Add to wishlist">♡</button>
+</div>
+<div class="product-info">
+<div class="product-brand">${p.brand.toUpperCase()} · ${p.category.toUpperCase()}</div>
+<h3>${p.name}</h3>
+<p class="product-description">${p.description.substring(0,85)}...</p>
+<div class="rating">★★★★★ <span style="color:#887d74">${p.rating}/5</span></div>
+<div class="product-bottom">
+<div class="product-price">NPR ${p.price.toLocaleString()}<small> / ${p.size}</small></div>
+<button class="add-cart" onclick="addCart(${p.id})">ADD +</button>
+</div>
+<button class="view-details" onclick="showDetails(${p.id})">View product details →</button>
+</div>
+</article>
+`).join(""));
+}
+
+// FILTER EVENTS
+function selectCategory(c){
+activeCategory=c;activeBrand="All";
+$("input[name=category]").prop("checked",false);
+$("input[name=category][value='"+c+"']").prop("checked",true);
+$("#shop").scrollIntoView({behavior:"smooth"});
+renderProducts();
+}
+function selectBrand(b){
+activeBrand=b;activeCategory="All";
+$("#shop").scrollIntoView({behavior:"smooth"});
+renderProducts();
+}
+$("body").on("change","input[name=category]",function(){
+activeCategory=$(this).val();renderProducts();
+});
+$("body").on("change","input[name=brand]",function(){
+activeBrand=$(this).val();renderProducts();
+});
+$("input[name=price]").on("change",function(){
+priceBand=$(this).val();renderProducts();
+});
+$("#search").on("input",renderProducts);
+$("#sort").on("change",renderProducts);
+$("#priceSlider").on("input",function(){
+maxPrice=Number(this.value);
+$("#priceValue").text(maxPrice.toLocaleString());
+renderProducts();
+});
+function clearFilters(){
+activeCategory="All";activeBrand="All";maxPrice=10000;priceBand="all";
+$("#search").val("");
+$("input[type=radio]").prop("checked",false);
+$("input[name=price][value=all]").prop("checked",true);
+$("#priceSlider").val(10000);
+$("#priceValue").text("10,000");
+$("#sort").val("default");
+renderProducts();
+}
+
+// PRODUCT DETAILS
+function showDetails(id){
+let p=products.find(x=>x.id===id);
+$("#modalContent").html(`
+<div><img src="${p.image}" alt="${p.name}"></div>
+<div>
+<div class="eyebrow">${p.brand} · ${p.category}</div>
+<h2>${p.name}</h2>
+<div class="rating">★★★★★ ${p.rating}/5</div>
+<h3 style="color:var(--rose)">NPR ${p.price.toLocaleString()}</h3>
+<p>${p.description}</p>
+<h4>SIZE</h4><p>${p.size}</p>
+<h4>SUITABLE SKIN TYPES</h4><p>${p.skin}</p>
+<h4>KEY INGREDIENTS</h4><p>${p.ingredients}</p>
+<h4>KEY BENEFITS</h4><p>${p.benefits}</p>
+<h4>HOW TO USE</h4><p>${p.usage}</p>
+<button class="btn" onclick="addCart(${p.id});closeModal()">ADD TO BAG</button>
+</div>`);
+$("#productModal").addClass("show");
+}
+function closeModal(){$("#productModal").removeClass("show")}
+$("#productModal").on("click",function(e){if(e.target===this)closeModal()});
+
+// WISHLIST
+function toggleWish(btn){
+btn.innerHTML=btn.innerHTML==="♡"?"♥":"♡";
+btn.style.color=btn.innerHTML==="♥"?"#bd625d":"#302c29";
+}
+
+// CART
+function addCart(id){
+let p=products.find(x=>x.id===id);
+let item=cart.find(x=>x.id===id);
+if(item)item.qty++;
+else cart.push({...p,qty:1});
+updateCart();
+}
+function updateCart(){
+let count=cart.reduce((s,p)=>s+p.qty,0);
+$("#cartCount").text(count);
+let total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+$("#cartTotal").text("NPR "+total.toLocaleString());
+if(!cart.length){
+$("#cartItems").html('<div class="cart-empty">Your shopping bag is empty.</div>');
+return;
+}
+$("#cartItems").html(cart.map(p=>`
+<div class="cart-item">
+<div><strong>${p.name}</strong><br><small>${p.brand} · Qty ${p.qty}</small><br>NPR ${p.price.toLocaleString()}</div>
+<button onclick="removeCart(${p.id})" style="border:0;background:none;color:var(--rose)">Remove</button>
+</div>
+`).join(""));
+}
+function removeCart(id){cart=cart.filter(p=>p.id!==id);updateCart()}
+function openCart(){$("#cartPanel").addClass("open");$("#overlay").addClass("show")}
+function closeCart(){$("#cartPanel").removeClass("open");$("#overlay").removeClass("show")}
+function checkout(){
+if(!cart.length){alert("Your shopping bag is empty.");return}
+alert("Thank you for exploring Skinora! This is a demonstration website. Online checkout has not been connected yet.");
+}
+function selectBrand(b){activeBrand=b;activeCategory="All";$("#shop").scrollIntoView({behavior:"smooth"});renderProducts()}
+
+// NEWSLETTER
+$("#newsletterForm").on("submit",function(e){
+e.preventDefault();
+$("#newsletterMessage").text("Thank you for joining the Skinora beauty community!");
+this.reset();
+});
+
+// MOBILE MENU
+$(".nav-links a").on("click",function(){$(".nav-links").removeClass("open")});
+
+// INITIAL RENDER
+renderProducts();
+</script>
 </body>
 </html>
