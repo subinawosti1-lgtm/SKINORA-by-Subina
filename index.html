@@ -4,731 +4,1365 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKINORA by Subina | Beauty & Skincare</title>
 
-<title>Skinora by Subina | Beauty & Self-Care</title>
-<meta name="description" content="Discover skincare, press-on nails, false eyelashes and beauty essentials at Skinora by Subina.">
-
-<!-- GOOGLE TAG MANAGER -->
+<!-- GOOGLE ANALYTICS
+Replace G-XXXXXXXXXX with your existing Measurement ID.
+Do not create a new property if you already have one.
+-->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>
-(function(w,d,s,l,i){
-w[l]=w[l]||[];
-w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-j.async=true;
-j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NFRSFXSQ');
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
 </script>
-<!-- END GOOGLE TAG MANAGER -->
 
+<!-- Fonts and icons -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
 :root {
-  --pink:#e8c3c2;
-  --rose:#ad7379;
-  --cream:#fbf7f3;
-  --dark:#352b2b;
-  --muted:#857b78;
-  --white:#fff;
+  --pink: #e9bfc3;
+  --rose: #b8797e;
+  --dark: #382c2b;
+  --cream: #faf6f0;
+  --white: #fff;
+  --muted: #887d78;
+  --border: #eee5df;
+  --shadow: 0 12px 35px rgba(70,42,38,.08);
 }
 
 * {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-html { scroll-behavior:smooth; }
+html { scroll-behavior: smooth; }
 
 body {
-  background:var(--cream);
-  color:var(--dark);
-  font-family:'DM Sans',sans-serif;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--dark);
+  background: #fffdfb;
 }
+
+button, input { font: inherit; }
+button { cursor: pointer; }
 
 a {
-  text-decoration:none;
-  color:inherit;
+  text-decoration: none;
+  color: inherit;
 }
-
-button { cursor:pointer; font:inherit; }
 
 .announcement {
-  background:var(--dark);
-  color:white;
-  text-align:center;
-  padding:10px;
-  font-size:10px;
-  letter-spacing:2px;
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
 }
 
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:18px 7%;
-  background:var(--cream);
-  border-bottom:1px solid #eee5df;
-  position:sticky;
-  top:0;
-  z-index:20;
+.navbar {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,253,251,.96);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .logo {
-  font-family:'Playfair Display',serif;
-  font-size:29px;
-  letter-spacing:1px;
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: 3px;
 }
 
-.logo span { color:var(--rose); }
+.logo span { color: var(--rose); }
 
 .logo small {
-  display:block;
-  text-align:center;
-  font:9px 'DM Sans',sans-serif;
-  letter-spacing:4px;
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  text-align: center;
+  letter-spacing: 5px;
+  font-weight: 400;
+  margin-top: -3px;
 }
 
-nav {
-  display:flex;
-  gap:27px;
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:1px;
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
 }
 
-nav a:hover { color:var(--rose); }
-
-.bag-button {
-  background:transparent;
-  border:1px solid var(--dark);
-  padding:10px 15px;
-  font-size:11px;
+.nav-links a {
+  font-size: 13px;
+  transition: .3s;
 }
+
+.nav-links a:hover { color: var(--rose); }
+
+.nav-icons {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--dark);
+  position: relative;
+}
+
+.cart-count {
+  position: absolute;
+  top: -9px;
+  right: -10px;
+  background: var(--rose);
+  color: white;
+  border-radius: 50%;
+  width: 17px;
+  height: 17px;
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+}
+
+.menu-toggle { display: none; }
 
 .hero {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  min-height:530px;
-  background:#f1e4df;
+  min-height: 580px;
+  background:
+    linear-gradient(90deg, rgba(40,25,23,.62), rgba(40,25,23,.03)),
+    url('https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+  display: flex;
+  align-items: center;
+  padding: 70px 9%;
 }
 
 .hero-content {
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:flex-start;
-  padding:65px 12%;
+  max-width: 520px;
+  color: white;
 }
 
 .eyebrow {
-  color:var(--rose);
-  letter-spacing:3px;
-  font-size:10px;
-  text-transform:uppercase;
-  margin-bottom:20px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
 }
 
 .hero h1 {
-  font:500 clamp(43px,5vw,68px)/1.15 'Playfair Display',serif;
-  margin-bottom:20px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(43px, 6vw, 76px);
+  line-height: 1.08;
+  font-weight: 500;
+  margin-bottom: 22px;
 }
 
-.hero h1 em { color:var(--rose); }
-
 .hero p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:2;
-  max-width:400px;
-  margin-bottom:27px;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 420px;
+  margin-bottom: 30px;
 }
 
 .primary-btn {
-  display:inline-block;
-  padding:14px 28px;
-  background:var(--dark);
-  color:white;
-  border:1px solid var(--dark);
-  font-size:10px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  transition:.3s;
+  background: var(--rose);
+  color: white;
+  border: 1px solid var(--rose);
+  padding: 15px 29px;
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  transition: .3s;
 }
 
 .primary-btn:hover {
-  background:var(--rose);
-  border-color:var(--rose);
+  background: var(--dark);
+  border-color: var(--dark);
 }
 
-.hero-image {
-  background:url('https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=1200') center/cover;
-  min-height:400px;
+.secondary-btn {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+  padding: 15px 29px;
+  margin-left: 10px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  padding: 28px 7%;
+  background: var(--cream);
+  gap: 20px;
+}
+
+.feature {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+}
+
+.feature i {
+  font-size: 22px;
+  color: var(--rose);
+}
+
+.feature strong {
+  display: block;
+  font-size: 12px;
+}
+
+.feature small {
+  font-size: 10px;
+  color: var(--muted);
 }
 
 .section {
-  padding:75px 7%;
+  padding: 85px 7%;
 }
 
-.heading {
-  text-align:center;
-  margin-bottom:38px;
+.section-heading {
+  text-align: center;
+  margin-bottom: 42px;
 }
 
-.heading h2 {
-  font:500 37px 'Playfair Display',serif;
+.section-heading small {
+  color: var(--rose);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 10px;
 }
 
-.heading p {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:12px;
-  line-height:1.8;
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 39px;
+  font-weight: 500;
+  margin: 12px 0;
 }
 
-.heading .eyebrow { margin-bottom:12px; }
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
 
 .categories {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
 }
 
-.category {
-  height:330px;
-  position:relative;
-  overflow:hidden;
-  background:#eee0da;
+.category-card {
+  height: 370px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
 }
 
-.category img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:.4s;
+.category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s;
 }
 
-.category:hover img { transform:scale(1.05); }
+.category-card:hover img { transform: scale(1.07); }
 
-.category-name {
-  position:absolute;
-  bottom:18px;
-  left:18px;
-  right:18px;
-  text-align:center;
-  background:rgba(255,255,255,.94);
-  padding:17px;
+.category-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent,rgba(30,20,18,.65));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px;
+  color: white;
 }
 
-.category-name h3 {
-  font:23px 'Playfair Display',serif;
+.category-overlay h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 500;
 }
 
-.category-name span {
-  display:block;
-  font-size:9px;
-  color:var(--rose);
-  letter-spacing:2px;
-  margin-top:7px;
+.category-overlay span {
+  font-size: 11px;
+  margin-top: 8px;
+  letter-spacing: 2px;
 }
 
-.shop { background:white; }
+.shop-section { background: var(--cream); }
+
+.shop-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
 
 .filters {
-  display:flex;
-  justify-content:center;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-bottom:35px;
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
 }
 
-.filter {
-  background:white;
-  border:1px solid #e5d8d1;
-  padding:10px 19px;
-  font-size:10px;
-  letter-spacing:1px;
+.filter-btn {
+  border: 1px solid #dfd2cc;
+  background: transparent;
+  padding: 10px 17px;
+  font-size: 11px;
+  transition: .3s;
 }
 
-.filter.active,
-.filter:hover {
-  background:var(--dark);
-  color:white;
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--dark);
+  color: white;
+  border-color: var(--dark);
 }
 
-.products {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:25px 18px;
+.search-box {
+  display: flex;
+  border: 1px solid #dfd2cc;
+  background: white;
+  padding: 10px 13px;
+  gap: 8px;
 }
 
-.product { min-width:0; }
+.search-box input {
+  border: none;
+  outline: none;
+  width: 160px;
+  font-size: 12px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 25px;
+}
+
+.product-card {
+  background: white;
+  position: relative;
+  transition: .3s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
 
 .product-image {
-  height:255px;
-  background:#f5efeb;
-  overflow:hidden;
-  position:relative;
+  height: 265px;
+  position: relative;
+  overflow: hidden;
+  background: #f1e8e2;
 }
 
 .product-image img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:.4s;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: .5s;
 }
 
-.product:hover img { transform:scale(1.04); }
-
-.tag {
-  position:absolute;
-  top:12px;
-  left:12px;
-  background:white;
-  padding:7px 10px;
-  font-size:9px;
-  letter-spacing:1px;
+.product-card:hover .product-image img {
+  transform: scale(1.06);
 }
 
-.product-info { padding:14px 2px; }
+.product-tag {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  background: var(--rose);
+  color: white;
+  font-size: 9px;
+  padding: 7px 10px;
+  letter-spacing: 1px;
+}
 
-.product-type {
-  color:var(--rose);
-  font-size:9px;
-  text-transform:uppercase;
-  letter-spacing:1.5px;
+.wishlist {
+  position: absolute;
+  right: 13px;
+  top: 13px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: var(--dark);
+}
+
+.wishlist.liked { color: #d45d74; }
+
+.product-info { padding: 17px; }
+
+.product-category {
+  color: var(--rose);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .product-info h3 {
-  font:19px 'Playfair Display',serif;
-  margin:8px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 500;
+  margin: 8px 0;
+}
+
+.rating {
+  color: #c59b52;
+  font-size: 11px;
+  margin-bottom: 10px;
 }
 
 .price {
-  font-size:13px;
-  font-weight:600;
-  margin-bottom:12px;
+  font-size: 14px;
+  font-weight: 700;
 }
 
-.add-button {
-  width:100%;
-  padding:11px;
-  border:1px solid #d9c9c3;
-  background:white;
-  font-size:10px;
-  letter-spacing:1px;
-  text-transform:uppercase;
+.old-price {
+  color: #aaa;
+  text-decoration: line-through;
+  font-weight: 400;
+  font-size: 11px;
+  margin-left: 7px;
 }
 
-.add-button:hover {
-  background:var(--dark);
-  color:white;
+.add-btn {
+  width: 100%;
+  border: 1px solid var(--dark);
+  background: var(--dark);
+  color: white;
+  padding: 12px;
+  margin-top: 15px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  transition: .3s;
 }
 
-.story {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  background:#f1e4df;
+.add-btn:hover {
+  background: var(--rose);
+  border-color: var(--rose);
 }
 
-.story-image {
-  min-height:400px;
-  background:url('https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=1000') center/cover;
+.no-results {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  grid-column: 1/-1;
 }
 
-.story-content { padding:60px 12%; }
-
-.story-content h2 {
-  font:40px/1.2 'Playfair Display',serif;
-  margin-bottom:18px;
+.promo {
+  padding: 80px 8%;
+  background:
+    linear-gradient(90deg,rgba(45,28,27,.65),rgba(45,28,27,.12)),
+    url('https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=1600&q=85')
+    center/cover;
+  color: white;
 }
 
-.story-content p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:2;
-  margin-bottom:25px;
+.promo h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: 46px;
+  font-weight: 500;
+  max-width: 500px;
+  margin: 12px 0;
 }
 
-.promise {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-  text-align:center;
-  padding:45px 7%;
-  background:white;
+.promo p {
+  font-size: 13px;
+  margin-bottom: 25px;
 }
 
-.promise h3 {
-  font:22px 'Playfair Display',serif;
-  margin-bottom:9px;
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
 }
 
-.promise p {
-  font-size:11px;
-  color:var(--muted);
+.about img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
 }
 
-footer {
-  background:var(--dark);
-  color:white;
-  text-align:center;
-  padding:50px 7% 25px;
+.about-text small {
+  color: var(--rose);
+  letter-spacing: 3px;
+  font-size: 10px;
 }
 
-footer p {
-  color:#d9ceca;
-  font-size:12px;
-  line-height:2;
+.about-text h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: 42px;
+  font-weight: 500;
+  margin: 15px 0;
 }
 
-.footer-links {
-  display:flex;
-  justify-content:center;
-  gap:25px;
-  flex-wrap:wrap;
-  margin:24px 0;
-  font-size:11px;
+.about-text p {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 13px;
+  margin-bottom: 20px;
 }
+
+.newsletter {
+  text-align: center;
+  background: #f4e8e5;
+  padding: 75px 20px;
+}
+
+.newsletter h2 {
+  font-family: 'Playfair Display',serif;
+  font-size: 37px;
+  font-weight: 500;
+}
+
+.newsletter p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 12px 0 24px;
+}
+
+.newsletter form {
+  display: flex;
+  max-width: 430px;
+  margin: auto;
+}
+
+.newsletter input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #d9c7c2;
+  padding: 15px;
+  outline: none;
+}
+
+.newsletter button {
+  background: var(--dark);
+  color: white;
+  border: none;
+  padding: 0 22px;
+  font-size: 11px;
+}
+
+.footer {
+  background: #302625;
+  color: white;
+  padding: 60px 7% 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 35px;
+  margin-bottom: 45px;
+}
+
+.footer h3 {
+  font-family: 'Playfair Display',serif;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.footer h4 {
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.footer p, .footer a {
+  color: #c8b9b5;
+  font-size: 12px;
+  line-height: 2.3;
+  display: block;
+}
+
+.footer a:hover { color: white; }
+
+.socials {
+  display: flex;
+  gap: 17px;
+  margin-top: 18px;
+}
+
+.socials a { font-size: 18px; }
 
 .copyright {
-  border-top:1px solid #594c49;
-  padding-top:20px;
-  margin-top:25px;
-  font-size:10px;
+  border-top: 1px solid #514341;
+  padding-top: 20px;
+  text-align: center;
+  color: #b9aaa6;
+  font-size: 10px;
 }
 
-@media(max-width:850px) {
-  header { padding:16px 5%; }
-  nav { gap:12px; font-size:9px; }
-  .products { grid-template-columns:repeat(2,1fr); }
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: -420px;
+  width: min(400px,100%);
+  height: 100vh;
+  background: white;
+  z-index: 300;
+  padding: 25px;
+  box-shadow: -10px 0 35px rgba(0,0,0,.12);
+  transition: .4s;
+  display: flex;
+  flex-direction: column;
 }
 
-@media(max-width:600px) {
-  header { flex-wrap:wrap; }
-  nav {
-    order:3;
-    width:100%;
-    justify-content:center;
-    padding-top:12px;
-    flex-wrap:wrap;
+.cart-panel.open { right: 0; }
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-header h3 {
+  font-family: 'Playfair Display',serif;
+  font-size: 24px;
+}
+
+.close-cart {
+  border: none;
+  background: none;
+  font-size: 22px;
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px 0;
+}
+
+.cart-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.cart-item img {
+  width: 65px;
+  height: 70px;
+  object-fit: cover;
+}
+
+.cart-item-info { flex: 1; }
+
+.cart-item-info h4 { font-size: 13px; }
+
+.cart-item-info p {
+  font-size: 12px;
+  color: var(--rose);
+  margin-top: 5px;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 7px;
+}
+
+.quantity-controls button {
+  width: 23px;
+  height: 23px;
+  border: 1px solid var(--border);
+  background: white;
+}
+
+.remove-item {
+  background: none;
+  border: none;
+  color: #a66;
+}
+
+.cart-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.delivery-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+
+.checkout-btn {
+  display: block;
+  width: 100%;
+  background: var(--dark);
+  color: white;
+  border: none;
+  padding: 15px;
+  letter-spacing: 1px;
+  font-size: 11px;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  z-index: 250;
+}
+
+.overlay.show { display: block; }
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%,100px);
+  background: var(--dark);
+  color: white;
+  padding: 13px 22px;
+  font-size: 12px;
+  z-index: 500;
+  transition: .3s;
+}
+
+.toast.show { transform: translate(-50%,0); }
+
+.whatsapp {
+  position: fixed;
+  bottom: 23px;
+  right: 23px;
+  width: 52px;
+  height: 52px;
+  background: #25d366;
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  z-index: 150;
+  box-shadow: 0 5px 18px rgba(0,0,0,.15);
+}
+
+@media(max-width:1000px) {
+  .product-grid { grid-template-columns: repeat(3,1fr); }
+  .footer-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:700px) {
+  .navbar { padding: 0 5%; height: 72px; }
+  .logo { font-size: 23px; }
+  .menu-toggle { display: block; }
+  .nav-links {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    background: white;
+    display: none;
+    flex-direction: column;
+    padding: 25px;
+    border-bottom: 1px solid var(--border);
   }
-  .hero { grid-template-columns:1fr; }
-  .hero-content { padding:55px 8%; }
-  .hero-image { min-height:320px; }
-  .section { padding:55px 5%; }
-  .heading h2 { font-size:30px; }
-  .categories { grid-template-columns:1fr; }
-  .category { height:300px; }
-  .products { gap:18px 12px; }
-  .product-image { height:190px; }
-  .product-info h3 { font-size:16px; }
-  .story { grid-template-columns:1fr; }
-  .story-image { min-height:290px; }
-  .story-content { padding:45px 8%; }
-  .promise { grid-template-columns:1fr; gap:27px; }
+  .nav-links.open { display: flex; }
+  .nav-icons { gap: 14px; }
+  .hero { min-height: 510px; padding: 55px 7%; }
+  .features { grid-template-columns: repeat(2,1fr); padding: 25px 5%; }
+  .feature { justify-content: flex-start; }
+  .section { padding: 60px 5%; }
+  .categories { grid-template-columns: 1fr; }
+  .category-card { height: 330px; }
+  .product-grid { grid-template-columns: repeat(2,1fr); gap: 12px; }
+  .product-image { height: 190px; }
+  .product-info { padding: 12px; }
+  .product-info h3 { font-size: 16px; }
+  .shop-toolbar { align-items: stretch; }
+  .search-box { width: 100%; }
+  .search-box input { flex: 1; }
+  .about { grid-template-columns: 1fr; gap: 25px; }
+  .about img { height: 300px; }
+  .about-text h2 { font-size: 34px; }
+  .promo h2 { font-size: 36px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 25px; }
+}
+
+@media(max-width:390px) {
+  .product-grid { grid-template-columns: 1fr 1fr; }
+  .product-image { height: 155px; }
+  .hero h1 { font-size: 42px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- GOOGLE TAG MANAGER NOSCRIPT -->
-<noscript>
-<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NFRSFXSQ"
-height="0" width="0" style="display:none;visibility:hidden"></iframe>
-</noscript>
-<!-- END GOOGLE TAG MANAGER NOSCRIPT -->
-
 <div class="announcement">
-  FREE DELIVERY ON ORDERS ABOVE NPR 2,500
+  ✦ FREE DELIVERY ON ORDERS ABOVE NPR 2,500 ✦
 </div>
 
-<header>
+<header class="navbar">
+  <button class="icon-btn menu-toggle" onclick="toggleMenu()" aria-label="Open menu">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
   <a href="#" class="logo">
-    Skinora<span>.</span>
+    SKINORA<span>.</span>
     <small>BY SUBINA</small>
   </a>
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#categories">Categories</a>
-    <a href="#shop">Shop</a>
-    <a href="#about">About</a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#home" onclick="closeMenu()">HOME</a>
+    <a href="#categories" onclick="closeMenu()">CATEGORIES</a>
+    <a href="#shop" onclick="closeMenu()">SHOP</a>
+    <a href="#about" onclick="closeMenu()">OUR STORY</a>
+    <a href="#contact" onclick="closeMenu()">CONTACT</a>
   </nav>
 
-  <button class="bag-button" onclick="showBag()">
-    BAG (<span id="bag-count">0</span>)
-  </button>
+  <div class="nav-icons">
+    <button class="icon-btn" onclick="document.getElementById('searchInput').focus();document.getElementById('shop').scrollIntoView()" aria-label="Search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+    <button class="icon-btn" onclick="openCart()" aria-label="Shopping cart">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
 </header>
 
 <main>
-
 <section class="hero" id="home">
   <div class="hero-content">
-    <span class="eyebrow">WELCOME TO SKINORA</span>
-    <h1>Your Beauty.<br>Your Aura.<br><em>Your Confidence.</em></h1>
+    <div class="eyebrow">YOUR BEAUTY, YOUR WAY</div>
+    <h1>Discover Your Own Kind of Beautiful.</h1>
     <p>
-      Discover skincare essentials, beautiful press-on nails
-      and gorgeous lashes. Everything you need to celebrate
-      your beauty, your way.
+      From glowing skin to beautiful nails and captivating lashes,
+      discover little things that make you feel extraordinary.
     </p>
-    <a href="#shop" class="primary-btn">SHOP THE COLLECTION</a>
+    <a href="#shop" class="primary-btn">EXPLORE COLLECTION</a>
+    <a href="#categories" class="secondary-btn">DISCOVER MORE</a>
   </div>
-  <div class="hero-image"></div>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <i class="fa-solid fa-truck-fast"></i>
+    <div><strong>DELIVERY AVAILABLE</strong><small>Across Nepal</small></div>
+  </div>
+  <div class="feature">
+    <i class="fa-solid fa-gem"></i>
+    <div><strong>BEAUTY ESSENTIALS</strong><small>Curated collections</small></div>
+  </div>
+  <div class="feature">
+    <i class="fa-solid fa-heart"></i>
+    <div><strong>MADE FOR YOU</strong><small>Beauty and self-care</small></div>
+  </div>
+  <div class="feature">
+    <i class="fa-solid fa-gift"></i>
+    <div><strong>SPECIAL OFFERS</strong><small>Free delivery over NPR 2,500</small></div>
+  </div>
 </section>
 
 <section class="section" id="categories">
-  <div class="heading">
-    <span class="eyebrow">EXPLORE OUR WORLD</span>
-    <h2>Beauty in Every Detail</h2>
-    <p>Find your favourites from our beauty and self-care collections.</p>
+  <div class="section-heading">
+    <small>EXPLORE OUR WORLD</small>
+    <h2>Shop By Category</h2>
+    <p>Everything you need to celebrate your beauty.</p>
   </div>
 
   <div class="categories">
-
-    <a href="#shop" class="category">
-      <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700" alt="Skincare collection">
-      <div class="category-name">
+    <a href="#shop" class="category-card" onclick="filterProducts('Skincare')">
+      <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85" alt="Skincare products">
+      <div class="category-overlay">
         <h3>Skincare</h3>
-        <span>DISCOVER MORE</span>
+        <span>EXPLORE COLLECTION →</span>
       </div>
     </a>
 
-    <a href="#shop" class="category">
-      <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=700" alt="Nail collection">
-      <div class="category-name">
-        <h3>Press-On Nails</h3>
-        <span>DISCOVER MORE</span>
+    <a href="#shop" class="category-card" onclick="filterProducts('Nails')">
+      <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=900&q=85" alt="Nail beauty">
+      <div class="category-overlay">
+        <h3>Nail Studio</h3>
+        <span>EXPLORE COLLECTION →</span>
       </div>
     </a>
 
-    <a href="#shop" class="category">
-      <img src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=700" alt="Eye beauty collection">
-      <div class="category-name">
-        <h3>Eyelashes</h3>
-        <span>DISCOVER MORE</span>
+    <a href="#shop" class="category-card" onclick="filterProducts('Lashes')">
+      <img src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&w=900&q=85" alt="Eye beauty">
+      <div class="category-overlay">
+        <h3>Lash Collection</h3>
+        <span>EXPLORE COLLECTION →</span>
       </div>
     </a>
-
   </div>
 </section>
 
-<section class="section shop" id="shop">
-  <div class="heading">
-    <span class="eyebrow">OUR BEAUTY EDIT</span>
-    <h2>Discover Your Favourites</h2>
-    <p>Little essentials that make every day feel beautiful.</p>
+<section class="section shop-section" id="shop">
+  <div class="section-heading">
+    <small>THE SKINORA EDIT</small>
+    <h2>Our Best Collections</h2>
+    <p>Find your next beauty favourite.</p>
   </div>
 
-  <div class="filters">
-    <button class="filter active" onclick="filterProducts('all',this)">ALL</button>
-    <button class="filter" onclick="filterProducts('skincare',this)">SKINCARE</button>
-    <button class="filter" onclick="filterProducts('nails',this)">NAILS</button>
-    <button class="filter" onclick="filterProducts('lashes',this)">LASHES</button>
+  <div class="shop-toolbar">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('All',this)">All Products</button>
+      <button class="filter-btn" onclick="filterProducts('Skincare',this)">Skincare</button>
+      <button class="filter-btn" onclick="filterProducts('Nails',this)">Press-on Nails</button>
+      <button class="filter-btn" onclick="filterProducts('Lashes',this)">Lashes</button>
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-search"></i>
+      <input type="search" id="searchInput" placeholder="Search products..." oninput="renderProducts()">
+    </div>
   </div>
 
-  <div class="products" id="products">
+  <div class="product-grid" id="productGrid"></div>
+</section>
 
-    <article class="product" data-category="skincare">
-      <div class="product-image">
-        <span class="tag">SKINCARE</span>
-        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600" alt="Moisturizer">
-      </div>
-      <div class="product-info">
-        <span class="product-type">Daily skincare</span>
-        <h3>Daily Glow Moisturizer</h3>
-        <div class="price">NPR 850</div>
-        <button class="add-button" onclick="addToBag('Daily Glow Moisturizer',850)">ADD TO BAG</button>
-      </div>
-    </article>
+<section class="promo">
+  <small class="eyebrow">A LITTLE SOMETHING SPECIAL</small>
+  <h2>Your Beauty Favorites, Delivered With Love.</h2>
+  <p>Enjoy free delivery when your order exceeds NPR 2,500.</p>
+  <a href="#shop" class="primary-btn">SHOP NOW</a>
+</section>
 
-    <article class="product" data-category="skincare">
-      <div class="product-image">
-        <span class="tag">SKINCARE</span>
-        <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=600" alt="Face cleanser">
-      </div>
-      <div class="product-info">
-        <span class="product-type">Cleansing</span>
-        <h3>Gentle Face Cleanser</h3>
-        <div class="price">NPR 650</div>
-        <button class="add-button" onclick="addToBag('Gentle Face Cleanser',650)">ADD TO BAG</button>
-      </div>
-    </article>
-
-    <article class="product" data-category="skincare">
-      <div class="product-image">
-        <span class="tag">SKINCARE</span>
-        <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=600" alt="Face oil">
-      </div>
-      <div class="product-info">
-        <span class="product-type">Face care</span>
-        <h3>Nourishing Face Oil</h3>
-        <div class="price">NPR 750</div>
-        <button class="add-button" onclick="addToBag('Nourishing Face Oil',750)">ADD TO BAG</button>
-      </div>
-    </article>
-
-    <article class="product" data-category="skincare">
-      <div class="product-image">
-        <span class="tag">SKINCARE</span>
-        <img src="https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=600" alt="Eye cream">
-      </div>
-      <div class="product-info">
-        <span class="product-type">Eye care</span>
-        <h3>Hydrating Eye Cream</h3>
-        <div class="price">NPR 550</div>
-        <button class="add-button" onclick="addToBag('Hydrating Eye Cream',550)">ADD TO BAG</button>
-      </div>
-    </article>
-
-    <article class="product" data-category="nails">
-      <div class="product-image">
-        <span class="tag">NAILS</span>
-        <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=600" alt="Press on nails">
-      </div>
-      <div class="product-info">
-        <span class="product-type">Nail collection</span>
-        <h3>Blush Nude Nail Set</h3>
-        <div class="price">NPR 950</div>
-        <button class="add-button" onclick="addToBag('Blush Nude Nail Set',950)">ADD TO BAG</button>
-      </div>
-    </article>
-
-    <article class="product" data-category="nails">
-      <div class="product-image">
-        <span class="tag">NAILS</span>
-        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600" alt="Nail glue">
-      </div>
-      <div class="product-info">
-        <span class="product-type">Nail accessories</span>
-        <h3>Press-On Nail Glue</h3>
-        <div class="price">NPR 250</div>
-        <button class="add-button" onclick="addToBag('Press-On Nail Glue',250)">ADD TO BAG</button>
-      </div>
-    </article>
-
-    <article class="product" data-category="lashes">
-      <div class="product-image">
-        <span class="tag">LASHES</span>
-        <img src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600" alt="False eyelashes">
-      </div>
-      <div class="product-info">
-        <span class="product-type">Lash collection</span>
-        <h3>Soft Glam Lashes</h3>
-        <div class="price">NPR 550</div>
-        <button class="add-button" onclick="addToBag('Soft Glam Lashes',550)">ADD TO BAG</button>
-      </div>
-    </article>
-
-    <article class="product" data-category="lashes">
-      <div class="product-image">
-        <span class="tag">LASHES</span>
-        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600" alt="Eyelash adhesive">
-      </div>
-      <div class="product-info">
-        <span class="product-type">Lash accessories</span>
-        <h3>Eyelash Adhesive</h3>
-        <div class="price">NPR 350</div>
-        <button class="add-button" onclick="addToBag('Eyelash Adhesive',350)">ADD TO BAG</button>
-      </div>
-    </article>
-
+<section class="section" id="about">
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=1000&q=85" alt="Beauty and skincare collection">
+    <div class="about-text">
+      <small>WELCOME TO SKINORA</small>
+      <h2>Beauty Is Personal. Make It Yours.</h2>
+      <p>
+        SKINORA by Subina is a beauty destination created for those
+        who love expressing themselves through skincare, beautiful
+        nails and captivating lashes.
+      </p>
+      <p>
+        We bring together beauty essentials to make your everyday
+        self-care moments feel a little more special.
+      </p>
+      <a href="#shop" class="primary-btn">DISCOVER SKINORA</a>
+    </div>
   </div>
 </section>
 
-<section class="story" id="about">
-  <div class="story-image"></div>
-  <div class="story-content">
-    <span class="eyebrow">OUR STORY</span>
-    <h2>Feel Beautiful. Be Confident.</h2>
-    <p>
-      Skinora by Subina is your destination for beauty,
-      skincare and self-care. We bring together skincare
-      essentials, stylish nails and beautiful lashes to
-      celebrate your individual style and confidence.
-    </p>
-    <a href="#shop" class="primary-btn">EXPLORE SKINORA</a>
-  </div>
+<section class="newsletter">
+  <h2>A Little Beauty In Your Inbox</h2>
+  <p>Subscribe for new collections, special offers and beauty updates.</p>
+  <form onsubmit="subscribe(event)">
+    <input type="email" id="emailInput" placeholder="Enter your email address" required>
+    <button type="submit">SUBSCRIBE</button>
+  </form>
 </section>
-
-<section class="promise">
-  <div>
-    <h3>Beauty</h3>
-    <p>Celebrate your individual style.</p>
-  </div>
-  <div>
-    <h3>Confidence</h3>
-    <p>Feel beautiful in your own way.</p>
-  </div>
-  <div>
-    <h3>Self-Care</h3>
-    <p>Make every day a little special.</p>
-  </div>
-</section>
-
 </main>
 
-<footer>
-  <div class="logo">Skinora<span>.</span>
-    <small>BY SUBINA</small>
+<footer class="footer" id="contact">
+  <div class="footer-grid">
+    <div>
+      <h3>SKINORA.</h3>
+      <p>BY SUBINA</p>
+      <p>Your destination for beauty, skincare and self-expression.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>QUICK LINKS</h4>
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About Us</a>
+    </div>
+    <div>
+      <h4>CUSTOMER CARE</h4>
+      <a href="#contact">Contact Us</a>
+      <a href="#contact">Delivery Information</a>
+      <a href="#contact">Return Policy</a>
+      <a href="#contact">Privacy Policy</a>
+    </div>
+    <div>
+      <h4>GET IN TOUCH</h4>
+      <p>Nepal</p>
+      <p>Instagram: @skinora</p>
+      <p>Beauty, delivered with love.</p>
+    </div>
   </div>
-
-  <p>Your Beauty, Your Aura, Your Confidence.</p>
-
-  <div class="footer-links">
-    <a href="#home">Home</a>
-    <a href="#categories">Categories</a>
-    <a href="#shop">Shop</a>
-    <a href="#about">Our Story</a>
+  <div class="copyright">
+    © 2026 SKINORA BY SUBINA. ALL RIGHTS RESERVED.
   </div>
-
-  <p class="copyright">
-    © 2026 Skinora by Subina. All rights reserved.
-  </p>
 </footer>
 
+<!-- SHOPPING CART -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h3>Your Shopping Bag</h3>
+    <button class="close-cart" onclick="closeCart()" aria-label="Close cart">×</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p>Your shopping bag is empty.</p>
+  </div>
+  <div class="cart-bottom">
+    <div class="cart-total">
+      <span>Subtotal</span>
+      <span id="cartTotal">NPR 0</span>
+    </div>
+    <p class="delivery-note" id="deliveryNote">Free delivery on orders above NPR 2,500.</p>
+    <button class="checkout-btn" onclick="checkout()">ORDER VIA WHATSAPP</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast">Added to your bag!</div>
+
+<a href="https://wa.me/9779800000000" class="whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
 <script>
-let bag = [];
+const products = [
+  {
+    id:1, name:"Hydrating Face Moisturizer",
+    category:"Skincare", price:850, oldPrice:1000,
+    tag:"BESTSELLER", rating:5,
+    image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id:2, name:"Gentle Daily Cleanser",
+    category:"Skincare", price:650, oldPrice:0,
+    tag:"POPULAR", rating:5,
+    image:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id:3, name:"Nourishing Face Oil",
+    category:"Skincare", price:950, oldPrice:1100,
+    tag:"NEW", rating:5,
+    image:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id:4, name:"Glow Face Mask",
+    category:"Skincare", price:450, oldPrice:0,
+    tag:"", rating:5,
+    image:"https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id:5, name:"Elegant Nude Press-on Nails",
+    category:"Nails", price:550, oldPrice:700,
+    tag:"TRENDING", rating:5,
+    image:"https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id:6, name:"French Tip Nail Set",
+    category:"Nails", price:650, oldPrice:0,
+    tag:"NEW", rating:5,
+    image:"https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id:7, name:"Professional Nail Glue",
+    category:"Nails", price:250, oldPrice:0,
+    tag:"", rating:5,
+    image:"https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id:8, name:"Natural Volume Lashes",
+    category:"Lashes", price:450, oldPrice:550,
+    tag:"POPULAR", rating:5,
+    image:"https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id:9, name:"Dramatic False Eyelashes",
+    category:"Lashes", price:500, oldPrice:0,
+    tag:"NEW", rating:5,
+    image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id:10, name:"Lash Adhesive",
+    category:"Lashes", price:300, oldPrice:0,
+    tag:"", rating:5,
+    image:"https://images.unsplash.com/photo-1631214540242-7a1f4d6e9b5b?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id:11, name:"Exfoliating Scrub Powder",
+    category:"Skincare", price:500, oldPrice:600,
+    tag:"", rating:5,
+    image:"https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id:12, name:"Daily Skin Care Essentials",
+    category:"Skincare", price:1200, oldPrice:1400,
+    tag:"SPECIAL", rating:5,
+    image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"
+  }
+];
 
-function addToBag(name,price) {
-  bag.push({name,price});
-  document.getElementById('bag-count').textContent=bag.length;
-  alert(name+' added to your bag!');
-}
+let activeCategory = "All";
+let cart = [];
+let favorites = [];
 
-function showBag() {
-  if(bag.length===0) {
-    alert('Your bag is empty.');
+function renderProducts() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+
+  const filtered = products.filter(product => {
+    const categoryMatch = activeCategory === "All" || product.category === activeCategory;
+    const searchMatch = product.name.toLowerCase().includes(search);
+    return categoryMatch && searchMatch;
+  });
+
+  const grid = document.getElementById("productGrid");
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="no-results">No products found. Try another search.</div>';
     return;
   }
 
-  let total=bag.reduce((sum,item)=>sum+item.price,0);
-  let details=bag.map(item=>item.name+' - NPR '+item.price).join('\n');
-
-  alert('YOUR SKINORA BAG\n\n'+details+
-  '\n\nTotal: NPR '+total+
-  '\nFree delivery above NPR 2,500.');
+  grid.innerHTML = filtered.map(product => `
+    <article class="product-card">
+      <div class="product-image">
+        <img src="${product.image}" alt="${product.name}" loading="lazy">
+        ${product.tag ? `<span class="product-tag">${product.tag}</span>` : ""}
+        <button class="wishlist ${favorites.includes(product.id) ? "liked" : ""}"
+          onclick="toggleFavorite(${product.id})"
+          aria-label="Add to wishlist">
+          <i class="fa-${favorites.includes(product.id) ? "solid" : "regular"} fa-heart"></i>
+        </button>
+      </div>
+      <div class="product-info">
+        <span class="product-category">${product.category}</span>
+        <h3>${product.name}</h3>
+        <div class="rating">★★★★★</div>
+        <div class="price">
+          NPR ${product.price.toLocaleString("en-IN")}
+          ${product.oldPrice ? `<span class="old-price">NPR ${product.oldPrice.toLocaleString("en-IN")}</span>` : ""}
+        </div>
+        <button class="add-btn" onclick="addToCart(${product.id})">
+          ADD TO BAG +
+        </button>
+      </div>
+    </article>
+  `).join("");
 }
 
-function filterProducts(category,button) {
-  document.querySelectorAll('.filter').forEach(btn=>{
-    btn.classList.remove('active');
-  });
+function filterProducts(category, button) {
+  activeCategory = category;
+  document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
 
-  button.classList.add('active');
+  if (button) {
+    button.classList.add("active");
+  } else {
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      if (btn.textContent.trim() === category ||
+          (category === "All" && btn.textContent.includes("All"))) {
+        btn.classList.add("active");
+      }
+    });
+  }
 
-  document.querySelectorAll('.product').forEach(product=>{
-    product.style.display=
-    category==='all'||product.dataset.category===category
-    ?'':'none';
-  });
+  renderProducts();
 }
+
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(item => item !== id);
+    showToast("Removed from wishlist");
+  } else {
+    favorites.push(id);
+    showToast("Added to wishlist!");
+  }
+  renderProducts();
+}
+
+function addToCart(id) {
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({id:id,quantity:1});
+  }
+
+  updateCart();
+  showToast("Added to your shopping bag!");
+  if (typeof gtag === "function") {
+    const product = products.find(p => p.id === id);
+    gtag("event","add_to_cart",{
+      currency:"NPR",
+      value:product.price,
+      items:[{item_id:product.id,item_name:product.name,price:product.price}]
+    });
+  }
+}
+
+function updateCart() {
+  const count = cart.reduce((sum,item) => sum + item.quantity,0);
+  const total = cart.reduce((sum,item) => {
+    const product = products.find(p => p.id === item.id);
+    return sum + product.price * item.quantity;
+  },0);
+
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("cartTotal").textContent = "NPR " + total.toLocaleString("en-IN");
+
+  document.getElementById("deliveryNote").textContent =
+    total >= 2500
+      ? "Congratulations! You qualify for free delivery."
+      : "Add NPR " + (2500-total).toLocaleString("en-IN") + " more for free delivery.";
+
+  const container = document.getElementById("cartItems");
+
+  if (!cart.length) {
+    container.innerHTML = "<p>Your shopping bag is empty.</p>";
+    return;
+  }
+
+  container.innerHTML = cart.map(item => {
+    const product = products.find(p => p.id === item.id);
+
+    return `
+      <div class="cart-item">
+        <img src="${product.image}" alt="${product.name}">
+        <div class="cart-item-info">
+          <h4>${product.name}</h4>
+          <p>NPR ${product.price.toLocaleString("en-IN")}</p>
+          <div class="quantity-controls">
+            <button onclick="changeQuantity(${item.id},-1)">−</button>
+            <span>${item.quantity}</span>
+            <button onclick="changeQuantity(${item.id},1)">+</button>
+          </div>
+        </div>
+        <button class="remove-item" onclick="removeItem(${item.id})" aria-label="Remove item">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </div>
+    `;
+  }).join("");
+}
+
+function changeQuantity(id,change) {
+  const item = cart.find(item => item.id === id);
+  if (!item) return;
+
+  item.quantity += change;
+  if (item.quantity <= 0) {
+    cart = cart.filter(item => item.id !== id);
+  }
+  updateCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(item => item.id !== id);
+  updateCart();
+}
+
+function openCart() {
+  document.getElementById("cartPanel").classList.add("open");
+  document.getElementById("overlay").classList.add("show");
+}
+
+function closeCart() {
+  document.getElementById("cartPanel").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+}
+
+function checkout() {
+  if (!cart.length) {
+    showToast("Your shopping bag is empty!");
+    return;
+  }
+
+  const phone = "9779800000000"; // REPLACE WITH YOUR WHATSAPP NUMBER
+
+  let message = "Hello SKINORA by Subina! I would like to place an order:\n\n";
+  let total = 0;
+
+  cart.forEach(item => {
+    const product = products.find(p => p.id === item.id);
+    const subtotal = product.price * item.quantity;
+    total += subtotal;
+    message += `${product.name} x ${item.quantity} = NPR ${subtotal}\n`;
+  });
+
+  message += `\nSubtotal: NPR ${total}`;
+  message += total >= 2500
+    ? "\nDelivery: FREE"
+    : "\nDelivery: To be confirmed";
+  message += "\n\nPlease confirm my order. Thank you!";
+
+  window.open(
+    "https://wa.me/" + phone + "?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+
+  if (typeof gtag === "function") {
+    gtag("event","begin_checkout",{
+      currency:"NPR",
+      value:total,
+      items:cart.map(item => {
+        const product = products.find(p => p.id === item.id);
+        return {
+          item_id:product.id,
+          item_name:product.name,
+          quantity:item.quantity,
+          price:product.price
+        };
+      })
+    });
+  }
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"),2200);
+}
+
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("open");
+}
+
+function closeMenu() {
+  document.getElementById("navLinks").classList.remove("open");
+}
+
+function subscribe(event) {
+  event.preventDefault();
+  showToast("Thank you for your interest in SKINORA!");
+  document.getElementById("emailInput").value = "";
+}
+
+renderProducts();
+updateCart();
 </script>
 
 </body>
