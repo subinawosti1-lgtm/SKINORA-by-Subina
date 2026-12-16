@@ -1,729 +1,468 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SKINORA by Subina | Your Skin. Your Ritual.</title>
-<meta name="description" content="Discover SKINORA by Subina: luxury-inspired skincare and elegant press-on nails.">
-<meta name="theme-color" content="#f8f1eb">
-
-<!-- Google Analytics -->
+<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WLFQYHPC37"></script>
 <script>
-window.dataLayer=window.dataLayer||[];
-function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());
-gtag('config','G-WLFQYHPC37');
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WLFQYHPC37');
 </script>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKINORA-by-Subina | Press-on nails and skincare</title>
+<meta name="description" content="Press-on nails, nail glue, face masks, scrubs, toner, moisturiser and sunscreen from SKINORA-by-Subina.">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --cream:#f8f1eb;
-  --ivory:#fffdf9;
-  --blush:#ead8cf;
-  --rose:#b88b7d;
-  --gold:#b69a70;
-  --brown:#5b443b;
-  --ink:#30251f;
-  --muted:#88766d;
-  --line:#e8dcd3;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--ivory);color:var(--ink);font-family:Georgia,serif}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-img{display:block;max-width:100%}
-.announcement{
- background:var(--ink);color:#fff8f0;text-align:center;
- padding:9px 12px;font:10px Arial,sans-serif;
- letter-spacing:2px;text-transform:uppercase
-}
-header{
- position:sticky;top:0;z-index:20;background:#fffdf9;
- border-bottom:1px solid var(--line)
-}
-.nav{
- max-width:1280px;margin:auto;padding:17px 5%;
- display:flex;align-items:center;justify-content:space-between;gap:25px
-}
-.logo{font-size:27px;letter-spacing:5px;text-align:center}
-.logo span{display:block;font:9px Arial,sans-serif;letter-spacing:4px;color:var(--gold)}
-.nav-links{display:flex;gap:27px;font:10px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
-.nav-links a:hover{color:var(--rose)}
-.nav-actions{display:flex;gap:15px;align-items:center}
-.nav-btn{border:0;background:none;font:10px Arial,sans-serif;letter-spacing:1px}
-.cart-count{background:var(--ink);color:white;border-radius:50%;padding:3px 6px;margin-left:3px}
-.menu-toggle{display:none}
-.hero{
- display:grid;grid-template-columns:1fr 1fr;min-height:580px;
- background:linear-gradient(115deg,#f5eae3,#ead8ce)
-}
-.hero-copy{padding:85px 9% 75px 15%;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--rose);margin-bottom:17px}
-.hero h1{font-size:clamp(45px,5.5vw,76px);font-weight:normal;line-height:1.06;margin-bottom:22px;color:#44332c}
-.hero h1 em{color:var(--rose);font-weight:normal}
-.hero-copy p{max-width:430px;color:#735f55;font:14px/1.9 Arial,sans-serif;margin-bottom:29px}
-.button{
- display:inline-block;background:var(--ink);color:white;border:1px solid var(--ink);
- padding:14px 25px;font:10px Arial,sans-serif;letter-spacing:2px;
- text-transform:uppercase;transition:.25s
-}
-.button:hover{background:transparent;color:var(--ink)}
-.button.light{background:transparent;color:var(--ink)}
-.button.light:hover{background:var(--ink);color:white}
-.hero-image{min-height:500px;position:relative;overflow:hidden}
-.hero-image img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(234,216,206,.25),transparent 35%)}
-.hero-note{position:absolute;z-index:2;bottom:25px;right:25px;color:white;font:10px Arial,sans-serif;letter-spacing:3px;text-shadow:0 1px 8px #54443c}
+  :root {
+    --plum: #4a1038;
+    --rose: #d6336c;
+    --petal: #fbe4ec;
+    --mint: #d9efe4;
+    --white: #fffafc;
+    --ink: #2b1a26;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Figtree, sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  h1, h2, h3, .logo {
+    font-family: Gloock, Georgia, serif;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+  img { max-width: 100%; display: block; background: var(--petal); }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(1120px, 92%); margin: auto; }
+  section { padding: 72px 0; scroll-margin-top: 70px; }
+  h2 { font-size: clamp(2rem, 5vw, 3rem); color: var(--plum); margin-bottom: 12px; }
 
-.section{max-width:1400px;margin:auto;padding:82px 6%}
-.heading{text-align:center;margin-bottom:38px}
-.heading h2{font-size:38px;font-weight:normal}
-.heading p{font:12px Arial,sans-serif;color:var(--muted);margin-top:10px}
-.categories{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.category{
- min-height:320px;position:relative;overflow:hidden;
- display:flex;align-items:end;padding:35px;color:white
-}
-.category img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.category:hover img{transform:scale(1.04)}
-.category:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(40,27,22,.68),transparent 75%)}
-.category-content{position:relative;z-index:2}
-.category h3{font-size:31px;font-weight:normal;margin-bottom:8px}
-.category p{font:12px Arial,sans-serif;margin-bottom:18px;color:#fff5ed}
-.category .button{background:#fffaf4;color:var(--ink);border-color:#fffaf4}
-.category .button:hover{background:transparent;color:white}
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--white);
+    border-bottom: 1px solid var(--petal);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+  }
+  .logo { font-size: 1.35rem; color: var(--plum); }
+  nav ul { display: flex; gap: 24px; list-style: none; }
+  nav a:hover { color: var(--rose); }
+  .btn {
+    display: inline-block;
+    border: 2px solid var(--plum);
+    background: var(--plum);
+    color: #fff;
+    border-radius: 40px;
+    padding: 10px 22px;
+    font: 700 0.95rem Figtree, sans-serif;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: var(--rose); border-color: var(--rose); }
+  .btn.ghost { background: transparent; color: var(--plum); }
+  .btn.ghost:hover { background: var(--petal); }
+  :focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+  #menuBtn { display: none; }
 
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:25px}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filter{
- background:transparent;border:1px solid var(--line);padding:9px 14px;
- color:var(--muted);font:9px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase
-}
-.filter.active,.filter:hover{background:var(--ink);color:white;border-color:var(--ink)}
-.search{border:1px solid var(--line);background:white;padding:10px 13px;min-width:210px;font:12px Arial,sans-serif}
-.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:27px 17px}
-.product-card{min-width:0}
-.product-photo{height:285px;position:relative;overflow:hidden;background:#f1e6de}
-.product-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.product-card:hover .product-photo img{transform:scale(1.045)}
-.tag{
- position:absolute;top:12px;left:12px;z-index:2;background:#fffaf4;
- color:#9b7265;padding:6px 9px;font:9px Arial,sans-serif;
- letter-spacing:1px;text-transform:uppercase
-}
-.product-info{padding:14px 3px 0}
-.product-info h3{font-size:16px;font-weight:normal;margin-bottom:5px}
-.product-info p{font:10px/1.6 Arial,sans-serif;color:var(--muted);min-height:32px}
-.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-top:11px}
-.price{font:12px Arial,sans-serif}
-.add-btn{border:1px solid var(--ink);background:transparent;padding:8px 11px;font:9px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
-.add-btn:hover{background:var(--ink);color:white}
+  /* Hero */
+  .hero { background: var(--petal); }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  h1 { font-size: clamp(2.6rem, 7vw, 5rem); color: var(--plum); }
+  .hero p { margin: 20px 0 28px; max-width: 46ch; font-size: 1.1rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .tips { display: flex; justify-content: center; gap: 14px; align-items: flex-end; }
+  .tips img {
+    width: 30%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 50% 50% 45% 45% / 35% 35% 12% 12%;
+  }
+  .tips img:nth-child(2) { height: 420px; }
 
-.story{display:grid;grid-template-columns:1fr 1fr;background:#f1e6de}
-.story-photo{min-height:400px}
-.story-photo img{width:100%;height:100%;object-fit:cover}
-.story-copy{padding:65px 12%;display:flex;flex-direction:column;justify-content:center}
-.story-copy h2{font-size:39px;line-height:1.15;font-weight:normal;margin-bottom:18px}
-.story-copy p{font:13px/1.9 Arial,sans-serif;color:#735f55;margin-bottom:23px}
+  /* Shop */
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 32px; }
+  .filters button {
+    border: 1px solid var(--plum);
+    background: transparent;
+    color: var(--plum);
+    padding: 8px 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    font: 500 0.95rem Figtree, sans-serif;
+  }
+  .filters button.active { background: var(--plum); color: #fff; }
+  #search {
+    width: 100%;
+    max-width: 360px;
+    padding: 12px 18px;
+    border: 1px solid #d9b8c8;
+    border-radius: 30px;
+    font: inherit;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 28px;
+  }
+  .product img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 140px 140px 16px 16px;
+  }
+  .product h3 { font-size: 1.3rem; margin-top: 14px; }
+  .product p { font-size: 0.95rem; min-height: 48px; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .price { font-weight: 700; font-size: 1.1rem; }
+  #empty { display: none; }
 
-.custom-section{background:var(--cream);padding:75px 6%}
-.custom-box{max-width:850px;margin:auto;background:#fffdf9;border:1px solid var(--line);padding:40px}
-.custom-box h2{text-align:center;font-size:32px;font-weight:normal}
-.custom-box>p{text-align:center;font:12px Arial,sans-serif;color:var(--muted);margin:10px 0 30px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
-.field{display:flex;flex-direction:column;gap:7px}
-.field.full{grid-column:1/-1}
-.field label{font:10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#745d52}
-.field input,.field select,.field textarea{padding:12px;border:1px solid var(--line);background:white;font:12px Arial,sans-serif;color:var(--ink)}
-.field textarea{min-height:90px;resize:vertical}
-.custom-submit{width:100%;margin-top:22px}
+  /* Routine */
+  .routine { background: var(--mint); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    list-style-position: inside;
+    margin-top: 28px;
+  }
+  .steps li { border-top: 2px solid var(--plum); padding-top: 14px; }
+  .steps strong { font-size: 1.1rem; }
 
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
-.benefit{text-align:center;padding:29px 15px}
-.benefit h3{font-size:15px;font-weight:normal;margin-bottom:5px}
-.benefit p{font:10px Arial,sans-serif;color:var(--muted)}
-.faq{max-width:800px;margin:auto}
-details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{list-style:none;cursor:pointer;font-size:16px}
-summary:after{content:"+";float:right;color:var(--gold)}
-details[open] summary:after{content:"−"}
-details p{font:12px/1.8 Arial,sans-serif;color:var(--muted);padding-top:13px}
+  /* Nail guide and FAQ */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .split img { width: 100%; height: 440px; object-fit: cover; border-radius: 24px; }
+  .split ol { padding-left: 20px; margin-top: 16px; }
+  .split li { margin-bottom: 12px; }
+  .faq button {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #d9b8c8;
+    padding: 18px 0;
+    font: 700 1.05rem Figtree, sans-serif;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .faq .answer { display: none; padding: 12px 0; }
 
-footer{background:var(--ink);color:#f7eee7;padding:58px 7% 24px}
-.footer-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:38px}
-.footer-logo{font-size:27px;letter-spacing:5px;margin-bottom:12px}
-.footer-logo span{display:block;font:9px Arial,sans-serif;letter-spacing:4px;color:#c4a17d}
-footer p,footer a{font:11px/2 Arial,sans-serif;color:#d6c5ba}
-footer h4{font:10px Arial,sans-serif;letter-spacing:2px;color:#d4b38e;margin-bottom:13px}
-.footer-bottom{text-align:center;border-top:1px solid #55453c;margin-top:38px;padding-top:18px;font:9px Arial,sans-serif;letter-spacing:1px;color:#bca99e}
+  /* Contact and footer */
+  .contact { background: var(--plum); color: #fff; }
+  .contact h2 { color: #fff; }
+  form { display: grid; gap: 12px; }
+  input, textarea { font: inherit; }
+  form input, form textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 12px;
+  }
+  .contact .btn { background: var(--rose); border-color: var(--rose); }
+  footer { padding: 28px 0; text-align: center; }
 
-.overlay{display:none;position:fixed;inset:0;background:#24191380;z-index:50}
-.overlay.show{display:block}
-.cart-panel{
- position:fixed;z-index:51;right:-440px;top:0;height:100vh;width:min(420px,100%);
- background:#fffdf9;padding:24px;display:flex;flex-direction:column;transition:.3s
-}
-.cart-panel.show{right:0}
-.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:17px}
-.cart-head h2{font-size:23px;font-weight:normal}
-.close-btn{border:0;background:none;font-size:25px}
-.cart-items{flex:1;overflow:auto;padding:15px 0}
-.cart-item{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line)}
-.cart-item h4{font-size:14px;font-weight:normal}
-.cart-item small{font:11px Arial,sans-serif;color:var(--muted)}
-.remove-btn{background:none;border:0;color:#a36e62;font-size:10px}
-.empty{text-align:center;color:var(--muted);padding:35px 5px;font-size:14px}
-.cart-total{border-top:1px solid var(--line);padding-top:15px}
-.total-line{display:flex;justify-content:space-between;margin:9px 0;font:12px Arial,sans-serif}
-.total-line.final{font-weight:bold;font-size:15px}
-.checkout{width:100%;margin-top:14px}
+  /* Cart drawer */
+  #cart {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(380px, 100%);
+    height: 100%;
+    background: #fff;
+    z-index: 40;
+    padding: 24px;
+    overflow-y: auto;
+    box-shadow: -10px 0 40px rgba(74, 16, 56, 0.25);
+    display: none;
+  }
+  .item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--petal);
+  }
+  .item button { width: 28px; height: 28px; cursor: pointer; }
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 30px;
+    display: none;
+    z-index: 50;
+  }
 
-@media(max-width:850px){
- .nav-links{gap:13px;font-size:9px}
- .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hero-copy{padding:55px 8%}
-}
-@media(max-width:620px){
- .nav{padding:14px 5%}
- .logo{font-size:21px}
- .menu-toggle{display:block}
- .nav-links{display:none;position:absolute;top:65px;left:0;right:0;background:#fffdf9;padding:22px 7%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
- .nav-links.open{display:flex}
- .hero{grid-template-columns:1fr}
- .hero-copy{padding:55px 8% 35px}
- .hero-image{min-height:320px}
- .categories,.story{grid-template-columns:1fr}
- .category{min-height:250px}
- .story-photo{min-height:280px}
- .story-copy{padding:45px 8%}
- .section{padding:58px 5%}
- .heading h2{font-size:30px}
- .product-photo{height:220px}
- .product-grid{gap:23px 12px}
- .product-info h3{font-size:14px}
- .toolbar{align-items:flex-start}
- .search{width:100%}
- .form-grid{grid-template-columns:1fr}
- .field.full{grid-column:auto}
- .custom-box{padding:25px 18px}
- .benefits{grid-template-columns:1fr}
- .benefit{padding:20px}
- .footer-grid{grid-template-columns:1fr;gap:25px}
-}
+  @media (max-width: 820px) {
+    .hero .wrap, .split { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    #menuBtn { display: inline-block; }
+    nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: var(--white);
+      padding: 16px 4%;
+    }
+    nav.open { display: block; }
+    nav ul { flex-direction: column; }
+    .logo { font-size: 1.05rem; }
+    .btn { padding: 8px 14px; }
+    .tips img { height: 240px; }
+    .tips img:nth-child(2) { height: 300px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
 </style>
 </head>
-
 <body>
-<div class="announcement">Free delivery on orders above NPR 2,500 · Standard delivery NPR 150</div>
 
 <header>
- <nav class="nav">
-  <button class="nav-btn menu-toggle" onclick="toggleMenu()">MENU</button>
-  <a class="logo" href="#home">SKINORA<span>BY SUBINA</span></a>
-  <div class="nav-links" id="navLinks">
-   <a href="#home">Home</a>
-   <a href="#skincare">Skincare</a>
-   <a href="#nails">Press-on Nails</a>
-   <a href="#custom">Custom Nails</a>
-   <a href="#about">Our Story</a>
+  <div class="wrap bar">
+    <a href="#home" class="logo">SKINORA-by-Subina</a>
+    <nav>
+      <ul>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#routine">Skin routine</a></li>
+        <li><a href="#nails">Nail guide</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <button class="btn" id="cartBtn">Bag (<span id="count">0</span>)</button>
+      <button class="btn ghost" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
   </div>
-  <div class="nav-actions">
-   <button class="nav-btn" onclick="openCart()">BAG <span class="cart-count" id="cartCount">0</span></button>
-  </div>
- </nav>
 </header>
 
 <main>
 <section class="hero" id="home">
- <div class="hero-copy">
-  <div class="eyebrow">The art of everyday beauty</div>
-  <h1>Your Skin.<br><em>Your Ritual.</em></h1>
-  <p>Thoughtfully selected skincare and beautifully designed press-on nails, created to make everyday beauty feel personal.</p>
-  <div><a class="button" href="#skincare">Discover SKINORA</a></div>
- </div>
- <div class="hero-image">
-  <img src="https://lotshop.pk/cdn/shop/collections/skin_care.png?v=1782153144" alt="Luxury neutral-toned skincare collection display">
-  <div class="hero-note">A BEAUTY RITUAL, REDEFINED</div>
- </div>
-</section>
-
-<section class="section">
- <div class="heading">
-  <div class="eyebrow">Discover SKINORA</div>
-  <h2>Beauty, in your own way</h2>
-  <p>Two collections. One expression of everyday elegance.</p>
- </div>
- <div class="categories">
-  <a class="category" href="#skincare">
-   <img src="https://dermoterapia.fi/images/assets/skincare-products-luxury.jpg" alt="Cream and gold skincare products">
-   <div class="category-content">
-    <div class="eyebrow">Your daily essentials</div>
-    <h3>Skincare Rituals</h3>
-    <p>Everyday essentials for your personal routine.</p>
-    <span class="button">Explore Skincare</span>
-   </div>
-  </a>
-  <a class="category" href="#nails">
-   <img src="https://i.etsystatic.com/36286608/r/il/e0d4a5/6582633359/il_fullxfull.6582633359_16tt.jpg" alt="Elegant nude and burgundy press-on nail design">
-   <div class="category-content">
-    <div class="eyebrow">A little detail, a big difference</div>
-    <h3>Press-on Nails</h3>
-    <p>Designs that express your personal style.</p>
-    <span class="button">Explore Nails</span>
-   </div>
-  </a>
- </div>
-</section>
-
-<section class="section" id="skincare">
- <div class="heading">
-  <div class="eyebrow">The SKINORA skincare edit</div>
-  <h2>Everyday skincare essentials</h2>
-  <p>Simple rituals. Beautifully considered.</p>
- </div>
- <div class="toolbar">
-  <div class="filters">
-   <button class="filter active" onclick="filterProducts('all','skin',this)">All</button>
-   <button class="filter" onclick="filterProducts('cleanse','skin',this)">Cleansing</button>
-   <button class="filter" onclick="filterProducts('hydrate','skin',this)">Hydration</button>
-   <button class="filter" onclick="filterProducts('treat','skin',this)">Serums & Care</button>
+  <div class="wrap">
+    <div>
+      <h1>Glowing skin, pretty nails, at home</h1>
+      <p>Press-on nails and everyday skincare, picked by Subina. Mix a manicure and a face routine in one order.</p>
+      <div class="actions">
+        <a href="#shop" class="btn">Shop products</a>
+        <a href="#routine" class="btn ghost">See the routine</a>
+      </div>
+    </div>
+    <div class="tips">
+      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&q=80" alt="Manicured nails">
+      <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500&q=80" alt="Skincare bottles">
+      <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=500&q=80" alt="Face mask treatment">
+    </div>
   </div>
-  <input class="search" id="skinSearch" placeholder="Search skincare..." oninput="searchProducts('skin')">
- </div>
+</section>
 
- <div class="product-grid" id="skinGrid">
-  <article class="product-card" data-category="cleanse" data-name="gentle daily cleanser">
-   <div class="product-photo">
-    <span class="tag">Daily essential</span>
-    <img src="https://oemkorea.com/_next/image?q=75&url=%2Fcategories%2Fskincare-oem.webp&w=3840" alt="Minimal cream cleanser and skincare packaging">
-   </div>
-   <div class="product-info">
-    <h3>Gentle Daily Cleanser</h3><p>A gentle everyday cleansing essential.</p>
-    <div class="product-bottom"><span class="price">NPR 650</span><button class="add-btn" onclick="addToCart('Gentle Daily Cleanser',650)">Add to Bag</button></div>
-   </div>
-  </article>
+<section id="shop">
+  <div class="wrap">
+    <h2>Shop the shelf</h2>
+    <input type="search" id="search" placeholder="Search products" aria-label="Search products">
+    <div class="filters">
+      <button class="active" data-cat="all">All</button>
+      <button data-cat="nails">Nails</button>
+      <button data-cat="skin">Skincare</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p id="empty">No products match. Try another word or choose All.</p>
+  </div>
+</section>
 
-  <article class="product-card" data-category="hydrate" data-name="cloud soft moisturiser">
-   <div class="product-photo">
-    <span class="tag">Daily hydration</span>
-    <img src="https://trassally.com/images/cat-bodycare.png" alt="Cream moisturiser jar and pump bottle on marble">
-   </div>
-   <div class="product-info">
-    <h3>Cloud Soft Moisturiser</h3><p>A comforting moisturising cream.</p>
-    <div class="product-bottom"><span class="price">NPR 850</span><button class="add-btn" onclick="addToCart('Cloud Soft Moisturiser',850)">Add to Bag</button></div>
-   </div>
-  </article>
+<section class="routine" id="routine">
+  <div class="wrap">
+    <h2>Your five-step routine</h2>
+    <p>Use scrub and mask once or twice a week. Sunscreen goes on every morning.</p>
+    <ol class="steps">
+      <li><strong>Scrub</strong><br>Massage gently on damp skin, then rinse.</li>
+      <li><strong>Mask</strong><br>Apply a thin layer and follow the pack timing.</li>
+      <li><strong>Toner</strong><br>Pat a few drops onto clean skin.</li>
+      <li><strong>Moisturise</strong><br>Smooth over face and neck.</li>
+      <li><strong>Sunscreen</strong><br>Finish with it, and reapply outdoors.</li>
+    </ol>
+  </div>
+</section>
 
-  <article class="product-card" data-category="hydrate" data-name="daily shield sunscreen">
-   <div class="product-photo">
-    <span class="tag">Daily protection</span>
-    <img src="https://rawpixel.com/image/28720797/white-cosmetic-tube-resting-textured-linen-warm-sunlight" alt="Minimal white skincare tube in warm sunlight">
-   </div>
-   <div class="product-info">
-    <h3>Daily Shield Sunscreen SPF 50+</h3><p>Your everyday sun-care essential.</p>
-    <div class="product-bottom"><span class="price">NPR 950</span><button class="add-btn" onclick="addToCart('Daily Shield Sunscreen SPF 50+',950)">Add to Bag</button></div>
-   </div>
-  </article>
+<section id="nails">
+  <div class="wrap split">
+    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=800&q=80" alt="Nail care in progress">
+    <div>
+      <h2>How to apply press-ons</h2>
+      <ol>
+        <li>Push back cuticles and lightly buff each nail.</li>
+        <li>Wipe nails clean and let them dry.</li>
+        <li>Match each press-on to the right finger.</li>
+        <li>Add a small drop of glue and press for 30 seconds.</li>
+        <li>Keep hands dry for about an hour.</li>
+      </ol>
+      <p>To remove, soak in warm soapy water with a little oil. Never pull them off.</p>
+    </div>
+  </div>
+</section>
 
-  <article class="product-card" data-category="treat" data-name="radiance glow serum">
-   <div class="product-photo">
-    <span class="tag">Skin favourite</span>
-    <img src="https://budgetpixel.com/images/minimalist-skincare-mockup-set-a63a76e0" alt="Minimalist serum and cream packaging on stone">
-   </div>
-   <div class="product-info">
-    <h3>Radiance Glow Serum</h3><p>A lightweight addition to your skincare routine.</p>
-    <div class="product-bottom"><span class="price">NPR 1,050</span><button class="add-btn" onclick="addToCart('Radiance Glow Serum',1050)">Add to Bag</button></div>
-   </div>
-  </article>
+<section class="faq">
+  <div class="wrap">
+    <h2>Common questions</h2>
+    <button>Are press-on nails reusable?</button>
+    <div class="answer">Often, yes. Remove them gently and clean off old glue.</div>
+    <button>Will these suit sensitive skin?</button>
+    <div class="answer">Check the ingredient list and patch test for 24 hours first.</div>
+    <button>How do I order?</button>
+    <div class="answer">Add items to your bag, then send the order on WhatsApp.</div>
+  </div>
+</section>
 
-  <article class="product-card" data-category="cleanse" data-name="soft balance toner">
-   <div class="product-photo">
-    <img src="https://lotshop.pk/cdn/shop/collections/skin_care.png?v=1782153144" alt="Skincare toner and cleanser product assortment">
-   </div>
-   <div class="product-info">
-    <h3>Soft Balance Toner</h3><p>A refreshing step after cleansing.</p>
-    <div class="product-bottom"><span class="price">NPR 550</span><button class="add-btn" onclick="addToCart('Soft Balance Toner',550)">Add to Bag</button></div>
-   </div>
-  </article>
-
-  <article class="product-card" data-category="treat" data-name="nourishing face oil">
-   <div class="product-photo">
-    <img src="https://dermoterapia.fi/images/assets/skincare-products-luxury.jpg" alt="Gold-accented serum and skincare jars">
-   </div>
-   <div class="product-info">
-    <h3>Nourishing Face Oil</h3><p>A finishing touch for your evening ritual.</p>
-    <div class="product-bottom"><span class="price">NPR 900</span><button class="add-btn" onclick="addToCart('Nourishing Face Oil',900)">Add to Bag</button></div>
-   </div>
-  </article>
-
-  <article class="product-card" data-category="treat" data-name="gentle exfoliating scrub">
-   <div class="product-photo">
-    <img src="https://trassally.com/images/cat-bodycare.png" alt="Cream cosmetic jar with gold lid">
-   </div>
-   <div class="product-info">
-    <h3>Gentle Exfoliating Scrub</h3><p>A gentle exfoliating addition to your routine.</p>
-    <div class="product-bottom"><span class="price">NPR 600</span><button class="add-btn" onclick="addToCart('Gentle Exfoliating Scrub',600)">Add to Bag</button></div>
-   </div>
-  </article>
-
-  <article class="product-card" data-category="hydrate" data-name="silk touch body lotion">
-   <div class="product-photo">
-    <img src="https://oemkorea.com/_next/image?q=75&url=%2Fcategories%2Fskincare-oem.webp&w=3840" alt="Cream body-care bottle with neutral packaging">
-   </div>
-   <div class="product-info">
-    <h3>Silk Touch Body Lotion</h3><p>A soft, everyday body-care essential.</p>
-    <div class="product-bottom"><span class="price">NPR 750</span><button class="add-btn" onclick="addToCart('Silk Touch Body Lotion',750)">Add to Bag</button></div>
-   </div>
-  </article>
- </div>
+<section class="contact" id="contact">
+  <div class="wrap split">
+    <div>
+      <h2>Talk to Subina</h2>
+      <p>Ask about nail sizes, shades or which products fit your skin.</p>
+      <p>Email: hello@example.com</p>
+    </div>
+    <form id="form">
+      <input id="name" placeholder="Your name" aria-label="Your name" required>
+      <textarea id="msg" rows="4" placeholder="Your question" aria-label="Your question" required></textarea>
+      <button class="btn">Send on WhatsApp</button>
+    </form>
+  </div>
 </section>
 </main>
 
-<main>
-<section class="section" id="nails">
- <div class="heading">
-  <div class="eyebrow">The SKINORA nail studio</div>
-  <h2>Press-on nails</h2>
-  <p>Beautifully designed nails for every mood and occasion.</p>
- </div>
+<footer>© <span id="year"></span> SKINORA-by-Subina</footer>
 
- <div class="toolbar">
-  <div class="filters">
-   <button class="filter active" onclick="filterProducts('all','nails',this)">All designs</button>
-   <button class="filter" onclick="filterProducts('classic','nails',this)">Classic</button>
-   <button class="filter" onclick="filterProducts('glam','nails',this)">Statement</button>
-  </div>
-  <input class="search" id="nailSearch" placeholder="Search nail designs..." oninput="searchProducts('nails')">
- </div>
-
- <div class="product-grid" id="nailGrid">
-  <article class="product-card" data-category="classic" data-name="the nude muse">
-   <div class="product-photo">
-    <span class="tag">Classic</span>
-    <img src="https://gloomienails.com/cdn/shop/files/Boite_faux_ongles_Hailey_Gloomie_nails.jpg?v=1773069611&width=1024" alt="Glossy nude almond press-on nails">
-   </div>
-   <div class="product-info">
-    <h3>The Nude Muse</h3><p>Soft nude almond press-on nail set.</p>
-    <div class="product-bottom"><span class="price">NPR 2,000</span><button class="add-btn" onclick="addToCart('The Nude Muse Press-on Nails',2000)">Add to Bag</button></div>
-   </div>
-  </article>
-
-  <article class="product-card" data-category="classic" data-name="french affair">
-   <div class="product-photo">
-    <span class="tag">Timeless</span>
-    <img src="https://i5.walmartimages.com/asr/8eb1b66c-7f01-48ad-9a06-f9fecb37da2a.14f899b5e8ab0d7cea6c0f4ffa6efbaf.jpeg" alt="Pink and white French-tip press-on nails">
-   </div>
-   <div class="product-info">
-    <h3>French Affair</h3><p>Elegant pink and white French-tip nail set.</p>
-    <div class="product-bottom"><span class="price">NPR 2,200</span><button class="add-btn" onclick="addToCart('French Affair Press-on Nails',2200)">Add to Bag</button></div>
-   </div>
-  </article>
-
-  <article class="product-card" data-category="glam" data-name="velvet burgundy">
-   <div class="product-photo">
-    <span class="tag">Statement</span>
-    <img src="https://veloriabeauty.com/cdn/shop/files/F065EE13-287A-4986-B244-13781923A1FD.jpg?v=1736358293&width=1774" alt="Nude press-on nails with deep burgundy French tips">
-   </div>
-   <div class="product-info">
-    <h3>Velvet Burgundy</h3><p>Deep burgundy French tips with a glossy finish.</p>
-    <div class="product-bottom"><span class="price">NPR 2,400</span><button class="add-btn" onclick="addToCart('Velvet Burgundy Press-on Nails',2400)">Add to Bag</button></div>
-   </div>
-  </article>
-
-  <article class="product-card" data-category="glam" data-name="crystal champagne">
-   <div class="product-photo">
-    <span class="tag">Special occasion</span>
-    <img src="https://i.etsystatic.com/64577918/r/il/bb1793/7844448829/il_fullxfull.7844448829_o4j5.jpg" alt="Pearlescent champagne and gold decorative press-on nails">
-   </div>
-   <div class="product-info">
-    <h3>Crystal Champagne</h3><p>Pearlescent nails with statement gold detailing.</p>
-    <div class="product-bottom"><span class="price">NPR 2,800</span><button class="add-btn" onclick="addToCart('Crystal Champagne Press-on Nails',2800)">Add to Bag</button></div>
-   </div>
-  </article>
-
-  <article class="product-card" data-category="classic" data-name="blush petal">
-   <div class="product-photo">
-    <img src="https://fairyofficial.com/cdn/shop/files/Weixin_Image_20250813191504_439.jpg?v=1755109919" alt="Blush pink almond press-on nails">
-   </div>
-   <div class="product-info">
-    <h3>Blush Petal</h3><p>Soft blush-pink almond nails with a glossy finish.</p>
-    <div class="product-bottom"><span class="price">NPR 2,300</span><button class="add-btn" onclick="addToCart('Blush Petal Press-on Nails',2300)">Add to Bag</button></div>
-   </div>
-  </article>
-
-  <article class="product-card" data-category="glam" data-name="golden hour">
-   <div class="product-photo">
-    <img src="https://nicolour.com/cdn/shop/files/20240524-130944.jpg?v=1719838386&width=1946" alt="Nude almond press-on nails with metallic gold tips">
-   </div>
-   <div class="product-info">
-    <h3>Golden Hour</h3><p>Nude almond nails with reflective gold tips.</p>
-    <div class="product-bottom"><span class="price">NPR 2,700</span><button class="add-btn" onclick="addToCart('Golden Hour Press-on Nails',2700)">Add to Bag</button></div>
-   </div>
-  </article>
- </div>
-</section>
-
-<section class="custom-section" id="custom">
- <div class="custom-box">
-  <div class="eyebrow" style="text-align:center">Made to express you</div>
-  <h2>Your Nails, Your Design</h2>
-  <p>Create your own press-on nail set by selecting your preferred shape, length, colour and finish.</p>
-
-  <form id="customForm">
-   <div class="form-grid">
-    <div class="field">
-     <label for="nailShape">Nail shape</label>
-     <select id="nailShape" required>
-      <option value="">Choose a shape</option>
-      <option>Almond</option><option>Oval</option><option>Square</option>
-      <option>Coffin</option><option>Stiletto</option>
-     </select>
-    </div>
-    <div class="field">
-     <label for="nailLength">Nail length</label>
-     <select id="nailLength" required>
-      <option value="">Choose a length</option>
-      <option>Short</option><option>Medium</option><option>Long</option><option>Extra Long</option>
-     </select>
-    </div>
-    <div class="field">
-     <label for="nailFinish">Finish</label>
-     <select id="nailFinish">
-      <option>Glossy</option><option>Matte</option><option>Chrome</option>
-      <option>French Tip</option><option>Glitter</option>
-     </select>
-    </div>
-    <div class="field">
-     <label for="nailColour">Preferred colour</label>
-     <input id="nailColour" placeholder="e.g. Nude, blush, burgundy">
-    </div>
-    <div class="field full">
-     <label for="nailDetails">Design details</label>
-     <textarea id="nailDetails" placeholder="Describe your preferred design, patterns, embellishments or inspiration..."></textarea>
-    </div>
-    <div class="field">
-     <label for="customerName">Your name</label>
-     <input id="customerName" placeholder="Full name" required>
-    </div>
-    <div class="field">
-     <label for="customerPhone">Contact number</label>
-     <input id="customerPhone" placeholder="Phone number" required>
-    </div>
-   </div>
-   <button type="submit" class="button custom-submit">Prepare Custom Request</button>
-  </form>
- </div>
-</section>
-
-<section class="story" id="about">
- <div class="story-photo">
-  <img src="https://trassally.com/images/cat-bodycare.png" alt="Minimal luxury cream skincare packaging">
- </div>
- <div class="story-copy">
-  <div class="eyebrow">The story behind SKINORA</div>
-  <h2>Beauty should feel personal.</h2>
-  <p>
-   SKINORA by Subina is built around the idea that beauty is more
-   than a routine. It is a personal expression of confidence,
-   care and individuality. From everyday skincare essentials to
-   thoughtfully designed press-on nails, every detail is inspired
-   by the beauty of your own ritual.
-  </p>
-  <a href="#skincare" class="button light">Discover SKINORA</a>
- </div>
-</section>
-
-<section class="benefits">
- <div class="benefit"><h3>Thoughtful Beauty</h3><p>Everyday essentials and personal style.</p></div>
- <div class="benefit"><h3>Custom Nail Designs</h3><p>Choose the shape, length and finish you love.</p></div>
- <div class="benefit"><h3>Delivery Across Nepal</h3><p>Delivery available across Nepal.</p></div>
-</section>
-
-<section class="section">
- <div class="heading">
-  <div class="eyebrow">A little more to know</div>
-  <h2>Frequently asked questions</h2>
- </div>
- <div class="faq">
-  <details>
-   <summary>Do you offer delivery across Nepal?</summary>
-   <p>Delivery is available across Nepal. Standard delivery is NPR 150 for orders below NPR 2,500. Orders above NPR 2,500 qualify for free delivery.</p>
-  </details>
-  <details>
-   <summary>Can I customise my press-on nails?</summary>
-   <p>Yes. Submit your preferred nail shape, length, colour, finish and design details through the custom nail request form.</p>
-  </details>
-  <details>
-   <summary>How do I place an order?</summary>
-   <p>Add products to your shopping bag and select Continue to Order to view your order summary. Direct online ordering needs your business contact details and payment arrangements to be connected.</p>
-  </details>
-  <details>
-   <summary>Are the displayed prices in Nepalese rupees?</summary>
-   <p>Yes. All displayed product prices are in NPR.</p>
-  </details>
- </div>
-</section>
-</main>
-
-<footer>
- <div class="footer-grid">
-  <div>
-   <div class="footer-logo">SKINORA<span>BY SUBINA</span></div>
-   <p>Your Skin. Your Ritual.</p>
-   <p>Skincare and press-on nails, thoughtfully brought together.</p>
-  </div>
-  <div>
-   <h4>EXPLORE</h4>
-   <p><a href="#skincare">Skincare</a></p>
-   <p><a href="#nails">Press-on Nails</a></p>
-   <p><a href="#custom">Custom Nail Studio</a></p>
-   <p><a href="#about">Our Story</a></p>
-  </div>
-  <div>
-   <h4>DELIVERY</h4>
-   <p>Delivery across Nepal</p>
-   <p>Free above NPR 2,500</p>
-   <p>Standard delivery NPR 150</p>
-  </div>
- </div>
- <div class="footer-bottom">© 2026 SKINORA BY SUBINA. ALL RIGHTS RESERVED.</div>
-</footer>
-
-<div class="overlay" id="overlay" onclick="closeCart()"></div>
-<aside class="cart-panel" id="cartPanel">
- <div class="cart-head">
-  <h2>Your Shopping Bag</h2>
-  <button class="close-btn" onclick="closeCart()">×</button>
- </div>
- <div class="cart-items" id="cartItems">
-  <div class="empty">Your bag is currently empty.</div>
- </div>
- <div class="cart-total">
-  <div class="total-line"><span>Subtotal</span><span id="subtotal">NPR 0</span></div>
-  <div class="total-line"><span>Delivery</span><span id="delivery">NPR 0</span></div>
-  <div class="total-line final"><span>Total</span><span id="grandTotal">NPR 0</span></div>
-  <button class="button checkout" onclick="checkout()">Continue to Order</button>
- </div>
+<aside id="cart" aria-label="Shopping bag">
+  <button class="btn ghost" id="closeCart">Close</button>
+  <h2>Your bag</h2>
+  <div id="items"></div>
+  <p class="price">Total: Rs. <span id="total">0</span></p>
+  <button class="btn" id="order">Order on WhatsApp</button>
 </aside>
+<div id="toast" role="status"></div>
 
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script>
-let cart=[];
+$(function () {
+  // Change to your WhatsApp number, with country code and no + sign
+  const PHONE = "0000000000";
+  const IMG = "https://images.unsplash.com/photo-";
 
-function toggleMenu(){
- document.getElementById('navLinks').classList.toggle('open');
-}
-document.querySelectorAll('.nav-links a').forEach(link=>{
- link.addEventListener('click',()=>{
-  document.getElementById('navLinks').classList.remove('open');
- });
+  // Edit names, prices and photos here
+  const products = [
+    { name: "Press-on nails", cat: "nails", price: 399, img: "1604654894610-df63bc536371", text: "Reusable set in assorted sizes." },
+    { name: "Nail glue", cat: "nails", price: 149, img: "1519014816548-bf5fe059798b", text: "Strong hold for press-on tips." },
+    { name: "Nail accessory kit", cat: "nails", price: 249, img: "1607779097040-26e80aa78e66", text: "File, buffer, stick and tabs." },
+    { name: "Scrub powder", cat: "skin", price: 299, img: "1556228578-8c89e6adf883", text: "Mix with water for a gentle polish." },
+    { name: "Face mask", cat: "skin", price: 349, img: "1596755389378-c31d21fd1273", text: "A weekly pause for your skin." },
+    { name: "Moisturiser", cat: "skin", price: 449, img: "1556229010-6c3f2c9ca5f8", text: "Light daily hydration." },
+    { name: "Sunscreen", cat: "skin", price: 499, img: "1598440947619-2c35fc9aa908", text: "Your last morning step." },
+    { name: "Toner", cat: "skin", price: 329, img: "1620916566398-39f1143ab7be", text: "Refreshes after cleansing." }
+  ];
+  const bag = {};
+  let category = "all";
+
+  function render() {
+    const term = $("#search").val().toLowerCase();
+    const list = products.filter(p =>
+      (category === "all" || p.cat === category) && p.name.toLowerCase().includes(term));
+    $("#grid").html(list.map(p => `
+      <article class="product">
+        <img src="${IMG + p.img}?w=500&q=80" alt="${p.name}" loading="lazy">
+        <h3>${p.name}</h3>
+        <p>${p.text}</p>
+        <div class="row">
+          <span class="price">Rs. ${p.price}</span>
+          <button class="btn add" data-id="${products.indexOf(p)}">Add to bag</button>
+        </div>
+      </article>`).join(""));
+    $("#empty").toggle(list.length === 0);
+  }
+
+  function drawBag() {
+    let total = 0, count = 0;
+    const rows = Object.keys(bag).map(id => {
+      const p = products[id], q = bag[id];
+      total += p.price * q;
+      count += q;
+      return `<div class="item">
+        <span>${p.name} × ${q}<br>Rs. ${p.price * q}</span>
+        <button class="less" data-id="${id}" aria-label="Remove one">−</button>
+      </div>`;
+    });
+    $("#items").html(rows.join("") || "<p>Your bag is empty. Add a product to start.</p>");
+    $("#total").text(total);
+    $("#count").text(count);
+  }
+
+  function toast(text) {
+    $("#toast").stop(true, true).text(text).fadeIn(200).delay(1400).fadeOut(300);
+  }
+
+  function whatsapp(text) {
+    window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text), "_blank");
+  }
+
+  $("#search").on("input", render);
+  $(".filters button").on("click", function () {
+    $(".filters button").removeClass("active");
+    $(this).addClass("active");
+    category = $(this).data("cat");
+    render();
+  });
+  $("#grid").on("click", ".add", function () {
+    const id = $(this).data("id");
+    bag[id] = (bag[id] || 0) + 1;
+    drawBag();
+    toast(products[id].name + " added to bag");
+    gtag("event", "add_to_cart", { items: [{ item_name: products[id].name }] });
+  });
+  $("#items").on("click", ".less", function () {
+    const id = $(this).data("id");
+    if (--bag[id] === 0) delete bag[id];
+    drawBag();
+  });
+  $("#order").on("click", function () {
+    const lines = Object.keys(bag).map(id => products[id].name + " x " + bag[id]);
+    if (!lines.length) return toast("Add a product first");
+    whatsapp("Hi Subina, I want to order:\n" + lines.join("\n") + "\nTotal: Rs. " + $("#total").text());
+  });
+  $("#form").on("submit", function (e) {
+    e.preventDefault();
+    whatsapp("Hi, I am " + $("#name").val() + ". " + $("#msg").val());
+  });
+  $("#cartBtn").on("click", () => $("#cart").fadeIn(200));
+  $("#closeCart").on("click", () => $("#cart").fadeOut(200));
+  $("#menuBtn").on("click", () => $("nav").toggleClass("open"));
+  $("nav a").on("click", () => $("nav").removeClass("open"));
+  $(".faq button").on("click", function () {
+    $(this).next(".answer").slideToggle(200);
+  });
+
+  $("#year").text(new Date().getFullYear());
+  render();
+  drawBag();
 });
-
-function addToCart(name,price){
- const found=cart.find(item=>item.name===name);
- if(found){found.quantity++;}
- else{cart.push({name,price,quantity:1});}
- updateCart();
- openCart();
-}
-
-function updateCart(){
- const count=cart.reduce((sum,item)=>sum+item.quantity,0);
- const subtotal=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
- const delivery=subtotal===0?0:(subtotal>=2500?0:150);
-
- document.getElementById('cartCount').textContent=count;
- document.getElementById('subtotal').textContent='NPR '+subtotal.toLocaleString('en-IN');
- document.getElementById('delivery').textContent=delivery===0?'Free':'NPR '+delivery;
- document.getElementById('grandTotal').textContent='NPR '+(subtotal+delivery).toLocaleString('en-IN');
-
- const box=document.getElementById('cartItems');
- if(!cart.length){
-  box.innerHTML='<div class="empty">Your bag is currently empty.</div>';
-  return;
- }
- box.innerHTML=cart.map((item,index)=>`
-  <div class="cart-item">
-   <div><h4>${item.name}</h4><small>NPR ${item.price.toLocaleString('en-IN')} × ${item.quantity}</small></div>
-   <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
-  </div>
- `).join('');
-}
-
-function removeItem(index){
- cart.splice(index,1);
- updateCart();
-}
-function openCart(){
- document.getElementById('cartPanel').classList.add('show');
- document.getElementById('overlay').classList.add('show');
-}
-function closeCart(){
- document.getElementById('cartPanel').classList.remove('show');
- document.getElementById('overlay').classList.remove('show');
-}
-
-function checkout(){
- if(!cart.length){
-  alert('Your shopping bag is empty.');
-  return;
- }
- const subtotal=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
- const delivery=subtotal>=2500?0:150;
- const total=subtotal+delivery;
- const lines=cart.map(item=>
-  item.name+' × '+item.quantity+' — NPR '+(item.price*item.quantity)
- ).join('\n');
-
- const message=
- 'SKINORA BY SUBINA — ORDER SUMMARY\n\n'+lines+
- '\n\nSubtotal: NPR '+subtotal+
- '\nDelivery: '+(delivery===0?'Free':'NPR '+delivery)+
- '\nTotal: NPR '+total+
- '\n\nPlease contact me to confirm this order.';
-
- alert(message+'\n\nTo enable direct WhatsApp orders, add your official business WhatsApp number to the checkout function.');
-}
-
-function filterProducts(category,section,button){
- const grid=document.getElementById(section==='skin'?'skinGrid':'nailGrid');
- grid.querySelectorAll('.product-card').forEach(card=>{
-  card.style.display=(category==='all'||card.dataset.category===category)?'':'none';
- });
- button.parentElement.querySelectorAll('.filter').forEach(btn=>btn.classList.remove('active'));
- button.classList.add('active');
-}
-
-function searchProducts(section){
- const isSkin=section==='skin';
- const query=document.getElementById(isSkin?'skinSearch':'nailSearch').value.toLowerCase();
- const grid=document.getElementById(isSkin?'skinGrid':'nailGrid');
- grid.querySelectorAll('.product-card').forEach(card=>{
-  card.style.display=card.dataset.name.toLowerCase().includes(query)?'':'none';
- });
-}
-
-document.getElementById('customForm').addEventListener('submit',function(event){
- event.preventDefault();
-
- const request=
- 'SKINORA BY SUBINA — CUSTOM NAIL REQUEST\n\n'+
- 'Name: '+document.getElementById('customerName').value+'\n'+
- 'Contact: '+document.getElementById('customerPhone').value+'\n'+
- 'Shape: '+document.getElementById('nailShape').value+'\n'+
- 'Length: '+document.getElementById('nailLength').value+'\n'+
- 'Finish: '+document.getElementById('nailFinish').value+'\n'+
- 'Colour: '+(document.getElementById('nailColour').value||'Not specified')+'\n'+
- 'Design details: '+(document.getElementById('nailDetails').value||'Not specified');
-
- alert('Your custom nail request is ready:\n\n'+request+
- '\n\nConnect your official business contact details to receive requests directly.');
-});
-
-updateCart();
 </script>
 </body>
 </html>
