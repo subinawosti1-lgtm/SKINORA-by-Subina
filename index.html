@@ -41,9 +41,7 @@
   .wrap { width: min(1120px, 92%); margin: auto; }
   section { padding: 72px 0; scroll-margin-top: 70px; }
   h2 { font-size: clamp(2rem, 5vw, 3rem); color: var(--plum); margin-bottom: 12px; }
-<p style="background:#4a1038;color:#fff;text-align:center;padding:8px">
-  Free delivery on orders above Rs. 2500
-</p>
+
   /* Header */
   header {
     position: sticky;
@@ -241,7 +239,9 @@
 </style>
 </head>
 <body>
-
+<p style="background:#4a1038;color:#fff;text-align:center;padding:8px">
+  Free delivery on orders above Rs. 2500
+</p>
 <header>
   <div class="wrap bar">
     <a href="#home" class="logo">SKINORA-by-Subina</a>
@@ -323,7 +323,16 @@
     </div>
   </div>
 </section>
-
+<section id="reviews">
+  <div class="wrap">
+    <h2>Leave a review</h2>
+    <form id="reviewForm">
+      <input id="rname" placeholder="Your name" required style="border:1px solid #d9b8c8">
+      <textarea id="rtext" rows="4" placeholder="Your review" required style="border:1px solid #d9b8c8"></textarea>
+      <button class="btn">Send review</button>
+    </form>
+  </div>
+</section>
 <section class="faq">
   <div class="wrap">
     <h2>Common questions</h2>
@@ -341,7 +350,8 @@
     <div>
       <h2>Talk to Subina</h2>
       <p>Ask about nail sizes, shades or which products fit your skin.</p>
-      <p>Email: hello@example.com</p>
+      <p>Email: skinora@gmail.com</p>
+  <p>WhatsApp: <a href="https://wa.me/9779801100000">+977 0000000000</a></p>
     </div>
     <form id="form">
       <input id="name" placeholder="Your name" aria-label="Your name" required>
