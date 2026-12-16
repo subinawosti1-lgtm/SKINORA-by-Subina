@@ -239,9 +239,13 @@
 </style>
 </head>
 <body>
+<body>
+
 <p style="background:#4a1038;color:#fff;text-align:center;padding:8px">
   Free delivery on orders above Rs. 2500
 </p>
+
+<header>
 <header>
   <div class="wrap bar">
     <a href="#home" class="logo">SKINORA-by-Subina</a>
@@ -306,66 +310,7 @@
     </ol>
   </div>
 </section>
-<section id="designs">
-  <style>
-    .lux { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-    .lux div { background: #2b1a26; color: #fff; padding: 24px; border-radius: 20px; text-align: center; }
-    .lux svg { width: 100%; margin-bottom: 12px; }
-  </style>
 
-  <svg width="0" height="0" style="position:absolute">
-    <defs>
-      <path id="n" d="M5 115V50C5 25 15 5 25 5s20 20 20 45v65q-20 9-40 0Z"/>
-      <path id="tip" d="M8 32C13 14 19 5 25 5s12 9 17 27Q25 46 8 32Z"/>
-      <path id="vein" d="M12 105Q30 85 18 65T34 25" fill="none"/>
-      <linearGradient id="gold" x2="1" y2="1">
-        <stop stop-color="#fff1b8"/><stop offset=".5" stop-color="#c99a3b"/><stop offset="1" stop-color="#fbe29a"/>
-      </linearGradient>
-      <linearGradient id="plum" x2="1">
-        <stop stop-color="#3a0a2c"/><stop offset=".45" stop-color="#9b2c73"/><stop offset="1" stop-color="#3a0a2c"/>
-      </linearGradient>
-      <linearGradient id="pearl" x2="1" y2="1">
-        <stop stop-color="#fff"/><stop offset=".5" stop-color="#f6cddb"/><stop offset="1" stop-color="#fff6ee"/>
-      </linearGradient>
-      <linearGradient id="emerald" x2="1" y2="1">
-        <stop stop-color="#0d6b52"/><stop offset="1" stop-color="#032b22"/>
-      </linearGradient>
-      <g id="royal">
-        <use href="#n" fill="url(#plum)"/>
-        <path d="M5 88Q25 102 45 80" stroke="url(#gold)" stroke-width="4" fill="none"/>
-        <circle cx="25" cy="105" r="4" fill="url(#gold)"/>
-      </g>
-      <g id="french">
-        <use href="#n" fill="#efc3b5"/>
-        <use href="#tip" fill="url(#pearl)"/>
-        <path d="M8 32Q25 46 42 32" stroke="url(#gold)" stroke-width="3" fill="none"/>
-      </g>
-      <g id="marble">
-        <use href="#n" fill="url(#emerald)"/>
-        <use href="#vein" stroke="url(#gold)" stroke-width="2.5"/>
-        <circle cx="34" cy="90" r="3" fill="url(#gold)"/>
-      </g>
-    </defs>
-  </svg>
-
-  <div class="wrap">
-    <h2>Luxury press-on designs</h2>
-    <div class="lux">
-      <div>
-        <svg viewBox="0 0 282 155"><use href="#royal" y="25"/><use href="#royal" x="58" y="8"/><use href="#royal" x="116"/><use href="#royal" x="174" y="8"/><use href="#royal" x="232" y="30"/></svg>
-        <h3>Royal plum</h3>
-      </div>
-      <div>
-        <svg viewBox="0 0 282 155"><use href="#french" y="25"/><use href="#french" x="58" y="8"/><use href="#french" x="116"/><use href="#french" x="174" y="8"/><use href="#french" x="232" y="30"/></svg>
-        <h3>Pearl French</h3>
-      </div>
-      <div>
-        <svg viewBox="0 0 282 155"><use href="#marble" y="25"/><use href="#marble" x="58" y="8"/><use href="#marble" x="116"/><use href="#marble" x="174" y="8"/><use href="#marble" x="232" y="30"/></svg>
-        <h3>Emerald marble</h3>
-      </div>
-    </div>
-  </div>
-</section>
 <section id="nails">
   <div class="wrap split">
     <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=800&q=80" alt="Nail care in progress">
@@ -382,16 +327,7 @@
     </div>
   </div>
 </section>
-<section id="reviews">
-  <div class="wrap">
-    <h2>Leave a review</h2>
-    <form id="reviewForm">
-      <input id="rname" placeholder="Your name" required style="border:1px solid #d9b8c8">
-      <textarea id="rtext" rows="4" placeholder="Your review" required style="border:1px solid #d9b8c8"></textarea>
-      <button class="btn">Send review</button>
-    </form>
-  </div>
-</section>
+
 <section class="faq">
   <div class="wrap">
     <h2>Common questions</h2>
@@ -410,7 +346,6 @@
       <h2>Talk to Subina</h2>
       <p>Ask about nail sizes, shades or which products fit your skin.</p>
       <p>Email: skinora@gmail.com</p>
-  <p>WhatsApp: <a href="https://wa.me/9779801100000">+977 0000000000</a></p>
     </div>
     <form id="form">
       <input id="name" placeholder="Your name" aria-label="Your name" required>
@@ -436,7 +371,7 @@
 <script>
 $(function () {
   // Change to your WhatsApp number, with country code and no + sign
-  const PHONE = "0000000000";
+  const PHONE = "9800000000";
   const IMG = "https://images.unsplash.com/photo-";
 
   // Edit names, prices and photos here
@@ -448,27 +383,7 @@ $(function () {
     { name: "Face mask", cat: "skin", price: 349, img: "1596755389378-c31d21fd1273", text: "A weekly pause for your skin." },
     { name: "Moisturiser", cat: "skin", price: 449, img: "1556229010-6c3f2c9ca5f8", text: "Light daily hydration." },
     { name: "Sunscreen", cat: "skin", price: 499, img: "1598440947619-2c35fc9aa908", text: "Your last morning step." },
-    { name: "Toner", cat: "skin", price: 329, img: "1620916566398-39f1143ab7be", text: "Refreshes after cleansing." },const art = shapes => "data:image/svg+xml," + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">' +
-  '<rect width="400" height="500" fill="#fbe4ec"/>' + shapes + '</svg>');
-const label = (y, t) => `<text x="200" y="${y}" text-anchor="middle" font-family="Georgia" font-size="24" fill="#4a1038">${t}</text>`;
-
-products.push(
-  { name: "Face serum", cat: "skin", price: 599, text: "A lightweight dropper serum.",
-    art: art(`<rect x="177" y="85" width="46" height="70" rx="23" fill="#4a1038"/>
-      <rect x="160" y="145" width="80" height="45" fill="#c99a3b"/>
-      <rect x="125" y="185" width="150" height="230" rx="30" fill="#e8a0b8"/>
-      <rect x="140" y="260" width="120" height="80" fill="#fff"/>` + label(308, "Serum")) },
-  { name: "Lip care balm", cat: "skin", price: 249, text: "Balm in an openable box.",
-    art: art(`<rect x="80" y="100" width="240" height="160" rx="24" fill="#4a1038"/>
-      <rect x="100" y="120" width="200" height="120" rx="12" fill="#f6cddb"/>` + label(188, "Lip care") +
-      `<rect x="70" y="270" width="260" height="140" rx="24" fill="#c99a3b"/>
-      <ellipse cx="200" cy="305" rx="105" ry="25" fill="#d6336c"/>`) },
-  { name: "Body oil", cat: "skin", price: 549, text: "For soft, moisturised-feeling skin.",
-    art: art(`<rect x="170" y="70" width="60" height="55" rx="8" fill="#4a1038"/>
-      <path d="M180 125h40v45q60 20 60 80v160q0 25-25 25H145q-25 0-25-25V250q0-60 60-80Z" fill="#e3b64f"/>
-      <rect x="140" y="275" width="120" height="85" fill="#fff"/>` + label(325, "Body oil")) }
-);
+    { name: "Toner", cat: "skin", price: 329, img: "1620916566398-39f1143ab7be", text: "Refreshes after cleansing." }
   ];
   const bag = {};
   let category = "all";
